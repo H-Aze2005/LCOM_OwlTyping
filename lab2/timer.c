@@ -32,16 +32,50 @@ void (timer_int_handler)() {
 }
 
 int (timer_get_conf)(uint8_t timer, uint8_t *st) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  
+  uint8_t rb_cmd = TIMER_RB_CMD | TIMER_RB_COUNT_ | TIMER_RB_SEL(timer);
+  if (sys_outb(TIMER_CTRL, rb_cmd) != OK) {
+    printf("Error writing read-back command to control register\n");
+    return 1;
+  }
 
-  return 1;
+  if (util_sys_inb(TIMER_0 + timer, st) != OK) {
+    printf("Error reading timer configuration\n");
+    return 1;
+  }
+
+  return 0;
 }
 
 int (timer_display_conf)(uint8_t timer, uint8_t st,
                         enum timer_status_field field) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  union timer_status_field_val conf;
+
+  switch (field) {
+    case tsf_all:
+      conf.byte = st;
+      break;
+    case tsf_initial:
+      conf.in_mode = (st & (BIT(5) | BIT(4))) >> 4;
+      break;
+    case tsf_mode:
+      conf.count_mode = (st & (BIT(3) | BIT(2) | BIT(1))) >> 1;
+      if (conf.count_mode == 6) conf.count_mode = 2;
+      if (conf.count_mode == 7) conf.count_mode = 3;
+      break;
+    case tsf_base:
+      conf.bcd = st & BIT(0);
+      break;
+    default:
+      return 1;
+  }
+
+  if (timer_print_config(timer, field, conf) != OK) {
+    printf("Error printing timer configuration\n");
+    return 1;
+  }
+
+  return 0;
 
   return 1;
 }
