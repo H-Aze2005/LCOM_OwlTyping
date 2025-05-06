@@ -4,7 +4,7 @@ PROG=proj
 .PATH: ${.CURDIR}/drivers/
 
 # Source code files
-SRCS = main.c video.c
+SRCS = main.c video.c keyboard.c
 
 # Additional compilation flags
 CFLAGS += -pedantic
