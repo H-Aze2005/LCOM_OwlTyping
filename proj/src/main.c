@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <lcom/lcf.h>
+#include "drivers/video.h"
+#include "drivers/keyboard.h"
+
+// Main Loop code
+int (proj_main_loop)(int argc, char* argv[]) {
+
+    // Enter Video Mode
+    if (video_init(0x105) != 0) return 1;
+
+    uint8_t irq_set_keyboard;
+    int ipc_status, r;
+    message msg;
+
+    // Subscribe to device interrupts
+    if (subscribe_keyboard(&irq_set_keyboard) != 0) return 1;
+
+    while (scancode[0] != ESC_KEY) {
+        if ((r = driver_receive(ANY, &msg, &ipc_status)) != 0 ) { 
+            printf("driver_receive failed with: %d", r);
+            continue;
+        }
+        if (is_ipc_notify(ipc_status)) {
+            switch (_ENDPOINT_P(msg.m_source)) {
+                case HARDWARE:
+                    // Keyboard interrupt
+                    if (msg.m_notify.interrupts & irq_set_keyboard) {
+                        // Call interrupt handler
+                        handle_keyboard();
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+        
+    }
+
+    // Unsubscribe to devices
+    if (unsubscribe_keyboard() != 0) return 1;
+
+    // Exit Video mode
+    vg_exit();
+
+    return 0;
+}
+
+int main(int argc, char* argv[]) {
+
+    lcf_set_language("EN-US");
+    lcf_trace_calls("/home/lcom/labs/proj/trace.txt");
+    lcf_log_output("/home/lcom/labs/proj/output.txt");
+  
+    if (lcf_start(argc, argv)) return 1;
+  
+    lcf_cleanup();
+  
+    return 0;
+}
