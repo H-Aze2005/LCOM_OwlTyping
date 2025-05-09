@@ -1,7 +1,12 @@
 #include <stdio.h>
 #include <lcom/lcf.h>
+
 #include "drivers/video.h"
 #include "drivers/keyboard.h"
+#include "state.h"
+
+// Set initial state to home screen
+State current_state = HOME;
 
 // Main Loop code
 int (proj_main_loop)(int argc, char* argv[]) {
@@ -16,7 +21,7 @@ int (proj_main_loop)(int argc, char* argv[]) {
     // Subscribe to device interrupts
     if (subscribe_keyboard(&irq_set_keyboard) != 0) return 1;
 
-    while (scancode[0] != ESC_KEY) {
+    while (current_state != END) {
         if ((r = driver_receive(ANY, &msg, &ipc_status)) != 0 ) { 
             printf("driver_receive failed with: %d", r);
             continue;
@@ -28,13 +33,17 @@ int (proj_main_loop)(int argc, char* argv[]) {
                     if (msg.m_notify.interrupts & irq_set_keyboard) {
                         // Call interrupt handler
                         handle_keyboard();
+
+                        // Exit if ESC key is pressed
+                        if (scancode[0] == ESC_KEY) {
+                            current_state = END;
+                        }
                     }
                     break;
                 default:
                     break;
             }
         }
-        
     }
 
     // Unsubscribe to devices
