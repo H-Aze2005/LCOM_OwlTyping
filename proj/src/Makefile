@@ -1,7 +1,7 @@
 # Name of the program
 PROG=proj
 
-.PATH: ${.CURDIR}/drivers/
+.PATH: ${.CURDIR}/devices/
 
 # Source code files
 SRCS = main.c video.c keyboard.c
