@@ -7,29 +7,30 @@ void draw_screen(State current_state) {
       break;
     case TYPING:
       draw_typing();
+      break;
     case PAUSE:
       draw_pause();
+      break;
     case STATS:
       draw_stats();
+      break;
     default:
       break;
   }
 }
 
 void draw_home() {
-  vg_draw_rectangle(10, 10, 200, 200, 0x01);
-  printf("Painting screen");
-  fill_screen(0xFF);
+  draw_xpm((xpm_map_t) home_screen_xpm, 0, 0);
 }
 
 void draw_typing() {
-
+  draw_xpm((xpm_map_t) typing_screen_xpm, 0, 0);
 }
 
 void draw_pause() {
-
+  draw_xpm((xpm_map_t) pause_screen_xpm, 0, 0);
 }
 
 void draw_stats() {
-
+  draw_xpm((xpm_map_t) stats_screen_xpm, 0, 0);
 }

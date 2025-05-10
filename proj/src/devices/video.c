@@ -37,12 +37,12 @@ int video_init(uint16_t mode) {
     return 0;
 }
 
-int fill_pixel(uint16_t row, uint16_t col, uint32_t color) {
+int fill_pixel(uint16_t x, uint16_t y, uint32_t color) {
     // Check if pixel position is valid
-    if (row > vmi.YResolution || col > vmi.XResolution) return 1;
+    if (x > vmi.XResolution || y > vmi.YResolution) return 1;
 
     int bytes_pixel = (vmi.BitsPerPixel + 7) / 8;
-    uint8_t* pixel_addr = (uint8_t*)video_mem + ((row * vmi.XResolution + col) * bytes_pixel);
+    uint8_t* pixel_addr = (uint8_t*)video_mem + ((y * vmi.XResolution + x) * bytes_pixel);
 
     // Paint pixel
     memcpy(pixel_addr, &color, bytes_pixel);
@@ -52,11 +52,29 @@ int fill_pixel(uint16_t row, uint16_t col, uint32_t color) {
 
 // Paint the entire screen the same color
 int fill_screen(uint32_t color) {
-    for (uint16_t row = 0; row < vmi.YResolution; row++) {
-        for (uint16_t col = 0; col < vmi.XResolution; col++) {
-            fill_pixel(row, col, color);
+    for (uint16_t x = 0; x < vmi.XResolution; x++) {
+        for (uint16_t y = 0; y < vmi.YResolution; y++) {
+            if (fill_pixel(x, y, color) != 0) return 1;
         }
     }
-
     return 0;
+}
+
+// Draw xpm image on screen
+int draw_xpm(xpm_map_t xpm, uint16_t x, uint16_t y) {
+
+  xpm_image_t img;
+  
+  uint32_t *colors = (uint32_t *) xpm_load(xpm, XPM_8_8_8_8, &img);
+
+  if (img.width + x > vmi.XResolution || img.height + y > vmi.YResolution) return 1; // Check if image fits screen
+
+  for (int row = 0; row < img.height; row++) {
+        for (int col = 0; col < img.width; col++) {
+            fill_pixel(col + x, row + y, *colors);
+            colors++; // Move to next color
+        }
+  }
+
+  return 0;
 }

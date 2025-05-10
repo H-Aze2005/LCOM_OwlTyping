@@ -13,7 +13,7 @@ State current_state = HOME;
 int (proj_main_loop)(int argc, char* argv[]) {
 
     // Enter Video Mode
-    if (video_init(0x105) != 0) return 1;
+    if (video_init(0x118) != 0) return 1; // 24-bit color 1024x768
 
     draw_screen(current_state);
 
@@ -38,8 +38,30 @@ int (proj_main_loop)(int argc, char* argv[]) {
                         handle_keyboard();
 
                         // Exit if ESC key is pressed
-                        if (scancode[0] == ESC_KEY) {
-                            current_state = END;
+                        switch (scancode[0])
+                        {
+                            case ESC_KEY:
+                                current_state = END;
+                                break;
+                            case KEY_A:
+                                current_state = HOME;
+                                draw_screen(current_state);
+                                break;
+                            case KEY_S:
+                                current_state = TYPING;
+                                draw_screen(current_state);
+                                break;
+                            case KEY_D:
+                                current_state = PAUSE;
+                                draw_screen(current_state);
+                                break;
+                            case KEY_F:
+                                current_state = STATS;
+                                draw_screen(current_state);
+                                break;
+                            default:
+                                printf("Not recognized: %x \n", scancode[0] & 0xFF);
+                                break;
                         }
                     }
                     break;

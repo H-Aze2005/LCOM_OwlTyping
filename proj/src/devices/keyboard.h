@@ -4,6 +4,7 @@
 #include <lcom/lcf.h>
 #include <machine/int86.h>
 #include "i8042.h"
+#include "keyboard_layout.h"
 
 // Global variables
 int keyboard_hook_id;
