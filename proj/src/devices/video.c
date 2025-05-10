@@ -36,3 +36,27 @@ int video_init(uint16_t mode) {
 
     return 0;
 }
+
+int fill_pixel(uint16_t row, uint16_t col, uint32_t color) {
+    // Check if pixel position is valid
+    if (row > vmi.YResolution || col > vmi.XResolution) return 1;
+
+    int bytes_pixel = (vmi.BitsPerPixel + 7) / 8;
+    uint8_t* pixel_addr = (uint8_t*)video_mem + ((row * vmi.XResolution + col) * bytes_pixel);
+
+    // Paint pixel
+    memcpy(pixel_addr, &color, bytes_pixel);
+
+    return 0;
+}
+
+// Paint the entire screen the same color
+int fill_screen(uint32_t color) {
+    for (uint16_t row = 0; row < vmi.YResolution; row++) {
+        for (uint16_t col = 0; col < vmi.XResolution; col++) {
+            fill_pixel(row, col, color);
+        }
+    }
+
+    return 0;
+}

@@ -1,9 +1,10 @@
 #include <stdio.h>
 #include <lcom/lcf.h>
 
-#include "drivers/video.h"
-#include "drivers/keyboard.h"
+#include "devices/video.h"
+#include "devices/keyboard.h"
 #include "state.h"
+#include "views/views.h"
 
 // Set initial state to home screen
 State current_state = HOME;
@@ -13,6 +14,8 @@ int (proj_main_loop)(int argc, char* argv[]) {
 
     // Enter Video Mode
     if (video_init(0x105) != 0) return 1;
+
+    draw_screen(current_state);
 
     uint8_t irq_set_keyboard;
     int ipc_status, r;
