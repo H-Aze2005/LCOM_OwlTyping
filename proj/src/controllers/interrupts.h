@@ -2,12 +2,13 @@
 #define _INTERRUPTS_H_
 
 #include <lcom/lcf.h>
-#include "state.h"
+#include "devices/timer.h"
 #include "devices/keyboard.h"
+#include "state.h"
 #include "views/views.h"
 
 // Global variables
-uint8_t irq_set_keyboard;
+uint8_t irq_set_keyboard, irq_set_timer;
 extern State current_state;
 
 // Functions

@@ -6,7 +6,12 @@ PROG=proj
 .PATH: ${.CURDIR}/controllers/
 
 # Source code files
-SRCS = main.c video.c keyboard.c views.c interrupts.c
+SRCS = main.c \
+	   video.c \
+       timer.c \
+       keyboard.c \
+       views.c \
+       interrupts.c
 
 # Additional compilation flags
 CFLAGS += -pedantic
