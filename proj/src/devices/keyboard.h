@@ -16,6 +16,6 @@ bool two_bytes;
 // Functions
 int (subscribe_keyboard)(uint8_t *bit_no);
 int (unsubscribe_keyboard)();
-void (handle_keyboard)();
+void (keyboard_ih)();
 
 #endif

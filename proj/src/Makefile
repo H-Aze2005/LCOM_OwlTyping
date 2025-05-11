@@ -3,9 +3,10 @@ PROG=proj
 
 .PATH: ${.CURDIR}/devices/
 .PATH: ${.CURDIR}/views/
+.PATH: ${.CURDIR}/controllers/
 
 # Source code files
-SRCS = main.c video.c keyboard.c views.c
+SRCS = main.c video.c keyboard.c views.c interrupts.c
 
 # Additional compilation flags
 CFLAGS += -pedantic
