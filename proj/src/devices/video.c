@@ -71,7 +71,10 @@ int draw_xpm(xpm_map_t xpm, uint16_t x, uint16_t y) {
 
   for (int row = 0; row < img.height; row++) {
         for (int col = 0; col < img.width; col++) {
-            fill_pixel(col + x, row + y, *colors);
+            // Skip transparent pixels
+            if ((*colors >> 24) != 0xFF) {
+                fill_pixel(col + x, row + y, *colors);
+            }
             colors++; // Move to next color
         }
   }

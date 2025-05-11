@@ -7,6 +7,7 @@
 #include "images/typing_screen.xpm"
 #include "images/pause_screen.xpm"
 #include "images/stats_screen.xpm"
+#include "images/cursor.xpm"
 
 // General function to draw current screen
 void draw_screen(State current_state);

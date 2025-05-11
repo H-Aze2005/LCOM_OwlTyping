@@ -21,6 +21,7 @@ void draw_screen(State current_state) {
 
 void draw_home() {
   draw_xpm((xpm_map_t) home_screen_xpm, 0, 0);
+  draw_xpm((xpm_map_t) cursor_xpm, 500, 400);
 }
 
 void draw_typing() {
