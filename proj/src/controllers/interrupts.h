@@ -4,11 +4,12 @@
 #include <lcom/lcf.h>
 #include "devices/timer.h"
 #include "devices/keyboard.h"
+#include "devices/mouse.h"
 #include "state.h"
 #include "views/views.h"
 
 // Global variables
-uint8_t irq_set_keyboard, irq_set_timer;
+uint8_t irq_set_timer, irq_set_keyboard, irq_set_mouse;
 extern State current_state;
 
 // Functions

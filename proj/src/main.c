@@ -15,6 +15,10 @@ int (proj_main_loop)(int argc, char* argv[]) {
     // Enter Video Mode
     if (video_init(0x118) != 0) return 1; // 24-bit color 1024x768
 
+    // Enable mouse data reporting
+    if (mouse_enable_data_reporting() != 0) return 1;
+
+    load_background_xpm((xpm_map_t) home_screen_xpm);
     draw_screen(current_state);
 
     //uint8_t irq_set_keyboard;
@@ -38,6 +42,9 @@ int (proj_main_loop)(int argc, char* argv[]) {
             }
         }
     }
+
+    // Disable data reporting
+    if (mouse_disable_data_reporting() != 0) return 1;
 
     // Unsubscribe to devices
     if (unsubscribe_devices() != 0) return 1;

@@ -8,6 +8,7 @@
 #include "images/pause_screen.xpm"
 #include "images/stats_screen.xpm"
 #include "images/cursor.xpm"
+#include "devices/mouse.h"
 
 // General function to draw current screen
 void draw_screen(State current_state);
@@ -16,5 +17,6 @@ void draw_home();
 void draw_typing();
 void draw_pause();
 void draw_stats();
+void draw_cursor();
 
 #endif

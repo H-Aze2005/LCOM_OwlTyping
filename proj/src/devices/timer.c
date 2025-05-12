@@ -11,7 +11,6 @@ int subscribe_timer(uint8_t *bit_no) {
     if (sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &timer_hook_id) != 0) return 1;
     
     return 0;
-
 }
 
 int unsubscribe_timer() {

@@ -10,6 +10,7 @@ SRCS = main.c \
 	   video.c \
        timer.c \
        keyboard.c \
+       mouse.c \
        views.c \
        interrupts.c
 
