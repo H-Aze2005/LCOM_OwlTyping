@@ -11,7 +11,7 @@
 #include "devices/mouse.h"
 
 // General function to draw current screen
-void draw_screen(State current_state);
+void draw_screen();
 
 void draw_home();
 void draw_typing();

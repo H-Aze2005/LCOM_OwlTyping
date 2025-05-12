@@ -12,4 +12,8 @@ typedef enum {
 
 extern State current_state;
 
+void draw_screen(); // Forward declaration only
+
+void set_state(State state);
+
 #endif

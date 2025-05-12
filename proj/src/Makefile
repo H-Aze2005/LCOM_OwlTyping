@@ -12,7 +12,8 @@ SRCS = main.c \
        keyboard.c \
        mouse.c \
        views.c \
-       interrupts.c
+       interrupts.c \
+       state.c
 
 # Additional compilation flags
 CFLAGS += -pedantic

@@ -5,8 +5,8 @@
 #include "devices/timer.h"
 #include "devices/keyboard.h"
 #include "devices/mouse.h"
-#include "state.h"
 #include "views/views.h"
+#include "state.h"
 
 // Global variables
 uint8_t irq_set_timer, irq_set_keyboard, irq_set_mouse;
@@ -19,5 +19,6 @@ int unsubscribe_devices();
 void interrupts_handler(fsblkcnt_t msg_int);
 
 void keyboard_handle_input();
+void mouse_handle_input();
 
 #endif
