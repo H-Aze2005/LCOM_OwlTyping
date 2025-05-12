@@ -24,7 +24,7 @@ int unsubscribe_keyboard() {
     return 0;
 }
 
-void handle_keyboard() {
+void keyboard_ih() {
     uint32_t status;
     uint32_t data;
 

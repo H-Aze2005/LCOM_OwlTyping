@@ -1,10 +1,19 @@
 # Name of the program
 PROG=proj
 
-.PATH: ${.CURDIR}/drivers/
+.PATH: ${.CURDIR}/devices/
+.PATH: ${.CURDIR}/views/
+.PATH: ${.CURDIR}/controllers/
 
 # Source code files
-SRCS = main.c video.c keyboard.c
+SRCS = main.c \
+	   video.c \
+       timer.c \
+       keyboard.c \
+       mouse.c \
+       views.c \
+       interrupts.c \
+       state.c
 
 # Additional compilation flags
 CFLAGS += -pedantic
