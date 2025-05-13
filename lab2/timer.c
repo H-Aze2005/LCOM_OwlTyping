@@ -6,10 +6,46 @@
 #include "i8254.h"
 
 int (timer_set_frequency)(uint8_t timer, uint32_t freq) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  
+  uint8_t minfreq = TIMER_FREQ/UINT8_MAX;
 
-  return 1;
+  uint8_t maxfreq = TIMER_FREQ;
+
+  if (freq < minfreq || freq > maxfreq) {
+    printf("Frequency out of range\n");
+    return 1;
+  }
+
+  uint16_t initial_value = TIMER_FREQ / freq;
+
+  uint8_t lsb, msb;
+  if (util_get_LSB(initial_value, &lsb) != OK) {
+    printf("Error getting LSB\n");
+    return 1;
+  }
+  if (util_get_MSB(initial_value, &msb) != OK) {
+    printf("Error getting MSB\n");
+    return 1;
+  }
+
+  uint8_t control_word = TIMER_SEL(timer) | TIMER_LSB_MSB | TIMER_SQR_WAVE | TIMER_BIN;
+
+  if (util_sys_outb(TIMER_CTRL, control_word) != OK) {
+    printf("Error writing control word to control register\n");
+    return 1;
+  }
+
+  if (util_sys_outb(TIMER_0 + timer, lsb) != OK) {
+    printf("Error writing LSB to timer\n");
+    return 1;
+  }
+
+  if (util_sys_outb(TIMER_0 + timer, msb) != OK) {
+    printf("Error writing MSB to timer\n");
+    return 1;
+  }
+
+  return 0;
 }
 
 int (timer_subscribe_int)(uint8_t *bit_no) {
