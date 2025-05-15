@@ -41,19 +41,19 @@ void interrupts_handler(fsblkcnt_t msg_int) {
 
 void keyboard_handle_input() {
     switch (scancode[0]) {
-        case ESC_KEY:
+        case BKEY_ESC:
             set_state(END);
             break;
-        case KEY_A:
+        case MKEY_A:
             set_state(HOME);
             break;
-        case KEY_S:
+        case MKEY_S:
             set_state(TYPING);
             break;
-        case KEY_D:
+        case MKEY_D:
             set_state(PAUSE);
             break;
-        case KEY_F:
+        case MKEY_F:
             set_state(STATS);
             break;
         default:
