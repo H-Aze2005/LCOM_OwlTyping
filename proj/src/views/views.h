@@ -19,4 +19,7 @@ void draw_pause();
 void draw_stats();
 void draw_cursor();
 
+// Virtual Keyboard
+void draw_keyboard();
+
 #endif
