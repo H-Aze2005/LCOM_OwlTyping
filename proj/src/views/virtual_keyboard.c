@@ -2,8 +2,10 @@
 
 // Keys
 #include "images/keyboard/transparent_key.xpm"
+#include "images/keyboard/orange_key.xpm"
 #include "images/keyboard/space_key.xpm"
 
+#define NUM_KEYS 29
 // Letters
 #include "images/keyboard/letters/key_a.xpm"
 #include "images/keyboard/letters/key_b.xpm"
@@ -34,7 +36,7 @@
 #include "images/keyboard/letters/key_dot.xpm"
 #include "images/keyboard/letters/key_comma.xpm"
 
-const xpm_map_t keys[] = {
+const xpm_map_t keys[NUM_KEYS] = {
     (xpm_map_t)key_q_xpm,
     (xpm_map_t)key_w_xpm,
     (xpm_map_t)key_e_xpm,
@@ -66,15 +68,29 @@ const xpm_map_t keys[] = {
     (xpm_map_t)key_comma_xpm
 };
 
+const char key_map[NUM_KEYS] = {
+    'q','w','e','r','t','y','u','i','o','p',
+    'a','s','d','f','g','h','j','k','l','c',
+    'z','x','c','v','b','n','m','.','%'
+};
+
+bool key_pressed[NUM_KEYS] = { false };
+
 void draw_keyboard() {
     // Layout
     int x = 200;
     int y = 450;
     int n = 10;
+    int key_id = 0;
+
     for (int i = 0; i < 3; i++) {
         if (i == 2) n = 9;
-        for (int j = 0; j < n; j++) {
-            draw_image((xpm_map_t) transparent_key_xpm, x, y); // Key box
+        for (int j = 0; j < n; j++, key_id++) {
+            if (key_pressed[key_id]) {
+                draw_image((xpm_map_t) orange_key_xpm, x, y);
+            } else {
+                draw_image((xpm_map_t) transparent_key_xpm, x, y);
+            }
             draw_image(keys[i*10+j], x, y); // Key letter
             x += 55;
         }
@@ -83,4 +99,22 @@ void draw_keyboard() {
     }
 
     draw_image((xpm_map_t) space_key_xpm, 364, 615);
+}
+
+void on_key_press(char c) {
+    for (int i = 0; i < NUM_KEYS; i++) {
+        if (key_map[i] == c) {
+            key_pressed[i] = true;
+            break;
+        }
+    }
+}
+
+void on_key_release(char c) {
+    for (int i = 0; i < NUM_KEYS; i++) {
+        if (key_map[i] == c) {
+            key_pressed[i] = false;
+            break;
+        }
+    }
 }
