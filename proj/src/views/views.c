@@ -30,6 +30,7 @@ void draw_home() {
 void draw_typing() {
     load_background_xpm((xpm_map_t) typing_screen_xpm);
     draw_background();
+    draw_keyboard();
 }
 
 void draw_pause() {

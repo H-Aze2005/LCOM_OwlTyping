@@ -2,6 +2,7 @@
 #define _VIEWS_H_
 
 #include "state.h"
+#include "controllers/controllers.h"
 #include "devices/video.h"
 #include "images/home_screen.xpm"
 #include "images/typing_screen.xpm"
@@ -18,5 +19,8 @@ void draw_typing();
 void draw_pause();
 void draw_stats();
 void draw_cursor();
+
+// Virtual Keyboard
+void draw_keyboard();
 
 #endif
