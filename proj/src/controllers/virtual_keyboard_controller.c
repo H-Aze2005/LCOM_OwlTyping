@@ -1,14 +1,14 @@
 #include "virtual_keyboard_controller.h"
 
-#define NUM_KEYS 29
+#define NUM_KEYS 31
 
 static bool key_pressed[NUM_KEYS] = { false };
 
 static const char key_map[NUM_KEYS] = {
     'q','w','e','r','t','y','u','i','o','p',
-    'a','s','d','f','g','h','j','k','l','c',
-    'z','x','c','v','b','n','m','.','%'
-    // '%' stands for comma
+    'a','s','d','f','g','h','j','k','l','*',
+    'z','x','c','v','b','n','m','%','.', '_'
+    // '%' -> ',' and '*' -> 'ç'
 };
 
 void on_key_press(char c) {

@@ -1,5 +1,5 @@
 /* XPM */
-static char *key_dot_xpm[] = {
+static char *key_period_xpm[] = {
 /* columns rows colors chars-per-pixel */
 "50 50 2 1 ",
 "  c #FFA552",

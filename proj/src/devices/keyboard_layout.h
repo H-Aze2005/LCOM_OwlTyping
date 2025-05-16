@@ -23,6 +23,7 @@
 #define MKEY_J 0x24
 #define MKEY_K 0x25
 #define MKEY_L 0x26
+#define MKEY_CC 0x27
 #define MKEY_Z 0x2C
 #define MKEY_X 0x2D
 #define MKEY_C 0x2E
@@ -32,6 +33,7 @@
 #define MKEY_M 0x32
 #define MKEY_COMMA 0x33
 #define MKEY_PERIOD 0x34
+#define MKEY_SPACE 0x39
 
 #define BKEY_Q 0x90
 #define BKEY_W 0x91
@@ -52,6 +54,7 @@
 #define BKEY_J 0xA4
 #define BKEY_K 0xA5
 #define BKEY_L 0xA6
+#define BKEY_CC 0xA7
 #define BKEY_Z 0xAC
 #define BKEY_X 0xAD
 #define BKEY_C 0xAE
@@ -61,5 +64,6 @@
 #define BKEY_M 0xB2
 #define BKEY_COMMA 0xB3
 #define BKEY_PERIOD 0xB4
+#define BKEY_SPACE 0xB9
 
 #endif

@@ -8,6 +8,7 @@
 #include "views/views.h"
 #include "state.h"
 #include "virtual_keyboard_controller.h"
+#include "keyboard_map.h"
 
 // Global variables
 uint8_t irq_set_timer, irq_set_keyboard, irq_set_mouse;

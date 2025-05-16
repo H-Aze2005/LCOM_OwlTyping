@@ -4,12 +4,14 @@
 // Keys
 #include "images/keyboard/transparent_key.xpm"
 #include "images/keyboard/orange_key.xpm"
-#include "images/keyboard/space_key.xpm"
+#include "images/keyboard/transparent_space.xpm"
+#include "images/keyboard/orange_space.xpm"
 
 // Letters
 #include "images/keyboard/letters/key_a.xpm"
 #include "images/keyboard/letters/key_b.xpm"
 #include "images/keyboard/letters/key_c.xpm"
+#include "images/keyboard/letters/key_cedilla.xpm"
 #include "images/keyboard/letters/key_d.xpm"
 #include "images/keyboard/letters/key_e.xpm"
 #include "images/keyboard/letters/key_f.xpm"
@@ -33,7 +35,7 @@
 #include "images/keyboard/letters/key_x.xpm"
 #include "images/keyboard/letters/key_y.xpm"
 #include "images/keyboard/letters/key_z.xpm"
-#include "images/keyboard/letters/key_dot.xpm"
+#include "images/keyboard/letters/key_period.xpm"
 #include "images/keyboard/letters/key_comma.xpm"
 
 const xpm_map_t keys[] = {
@@ -43,10 +45,10 @@ const xpm_map_t keys[] = {
     (xpm_map_t)key_p_xpm, (xpm_map_t)key_a_xpm, (xpm_map_t)key_s_xpm,
     (xpm_map_t)key_d_xpm, (xpm_map_t)key_f_xpm, (xpm_map_t)key_g_xpm,
     (xpm_map_t)key_h_xpm, (xpm_map_t)key_j_xpm, (xpm_map_t)key_k_xpm,
-    (xpm_map_t)key_l_xpm, (xpm_map_t)key_c_xpm, (xpm_map_t)key_z_xpm,
+    (xpm_map_t)key_l_xpm, (xpm_map_t)key_cedilla_xpm, (xpm_map_t)key_z_xpm,
     (xpm_map_t)key_x_xpm, (xpm_map_t)key_c_xpm, (xpm_map_t)key_v_xpm,
     (xpm_map_t)key_b_xpm, (xpm_map_t)key_n_xpm, (xpm_map_t)key_m_xpm,
-    (xpm_map_t)key_dot_xpm, (xpm_map_t)key_comma_xpm
+    (xpm_map_t)key_comma_xpm, (xpm_map_t)key_period_xpm
 };
 
 void draw_keyboard() {
@@ -72,5 +74,9 @@ void draw_keyboard() {
         y += 55;
     }
 
-    draw_image((xpm_map_t) space_key_xpm, 364, 615);
+    if (key_pressed[29]) {
+        draw_image((xpm_map_t) orange_space_xpm, 364, 615);
+    } else {
+        draw_image((xpm_map_t) transparent_space_xpm, 364, 615);
+    }
 }

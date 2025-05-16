@@ -40,26 +40,36 @@ void interrupts_handler(fsblkcnt_t msg_int) {
 }
 
 void keyboard_handle_input() {
-    switch (scancode[0]) {
-        case BKEY_ESC:
-            set_state(END);
+    if (scancode[0] == BKEY_ESC) set_state(END);
+
+    switch (current_state) {
+        case HOME:
             break;
-        case MKEY_A:
-            set_state(HOME);
+        case TYPING:
+        {
+            const uint8_t num_keys = sizeof(key_map) / sizeof(KeyMapEntry);
+
+            for (uint8_t i = 0; i < num_keys; i++) {
+                if (scancode[0] == key_map[i].make) {
+                    on_key_press(key_map[i].character);
+                    break;
+                } else if (scancode[0] == key_map[i].break_) {
+                    on_key_release(key_map[i].character);
+                    break;
+                }
+            }
+
+            draw_keyboard();
             break;
-        case MKEY_S:
-            set_state(TYPING);
+        }            
+        case PAUSE:
             break;
-        case MKEY_D:
-            set_state(PAUSE);
-            break;
-        case MKEY_F:
-            set_state(STATS);
+        case STATS:
             break;
         default:
-            printf("Not recognized: %x \n", scancode[0] & 0xFF);
             break;
     }
+    printf("Key scancode: %x \n", scancode[0] & 0xFF);
 }
 
 void mouse_handle_input() {
