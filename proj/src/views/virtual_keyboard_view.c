@@ -1,11 +1,11 @@
 #include "views.h"
+#include "controllers/virtual_keyboard_controller.h"
 
 // Keys
 #include "images/keyboard/transparent_key.xpm"
 #include "images/keyboard/orange_key.xpm"
 #include "images/keyboard/space_key.xpm"
 
-#define NUM_KEYS 29
 // Letters
 #include "images/keyboard/letters/key_a.xpm"
 #include "images/keyboard/letters/key_b.xpm"
@@ -36,45 +36,18 @@
 #include "images/keyboard/letters/key_dot.xpm"
 #include "images/keyboard/letters/key_comma.xpm"
 
-const xpm_map_t keys[NUM_KEYS] = {
-    (xpm_map_t)key_q_xpm,
-    (xpm_map_t)key_w_xpm,
-    (xpm_map_t)key_e_xpm,
-    (xpm_map_t)key_r_xpm,
-    (xpm_map_t)key_t_xpm,
-    (xpm_map_t)key_y_xpm,
-    (xpm_map_t)key_u_xpm,
-    (xpm_map_t)key_i_xpm,
-    (xpm_map_t)key_o_xpm,
-    (xpm_map_t)key_p_xpm,
-    (xpm_map_t)key_a_xpm,
-    (xpm_map_t)key_s_xpm,
-    (xpm_map_t)key_d_xpm,
-    (xpm_map_t)key_f_xpm,
-    (xpm_map_t)key_g_xpm,
-    (xpm_map_t)key_h_xpm,
-    (xpm_map_t)key_j_xpm,
-    (xpm_map_t)key_k_xpm,
-    (xpm_map_t)key_l_xpm,
-    (xpm_map_t)key_c_xpm,
-    (xpm_map_t)key_z_xpm,
-    (xpm_map_t)key_x_xpm,
-    (xpm_map_t)key_c_xpm,
-    (xpm_map_t)key_v_xpm,
-    (xpm_map_t)key_b_xpm,
-    (xpm_map_t)key_n_xpm,
-    (xpm_map_t)key_m_xpm,
-    (xpm_map_t)key_dot_xpm,
-    (xpm_map_t)key_comma_xpm
+const xpm_map_t keys[] = {
+    (xpm_map_t)key_q_xpm, (xpm_map_t)key_w_xpm, (xpm_map_t)key_e_xpm,
+    (xpm_map_t)key_r_xpm, (xpm_map_t)key_t_xpm, (xpm_map_t)key_y_xpm,
+    (xpm_map_t)key_u_xpm, (xpm_map_t)key_i_xpm, (xpm_map_t)key_o_xpm,
+    (xpm_map_t)key_p_xpm, (xpm_map_t)key_a_xpm, (xpm_map_t)key_s_xpm,
+    (xpm_map_t)key_d_xpm, (xpm_map_t)key_f_xpm, (xpm_map_t)key_g_xpm,
+    (xpm_map_t)key_h_xpm, (xpm_map_t)key_j_xpm, (xpm_map_t)key_k_xpm,
+    (xpm_map_t)key_l_xpm, (xpm_map_t)key_c_xpm, (xpm_map_t)key_z_xpm,
+    (xpm_map_t)key_x_xpm, (xpm_map_t)key_c_xpm, (xpm_map_t)key_v_xpm,
+    (xpm_map_t)key_b_xpm, (xpm_map_t)key_n_xpm, (xpm_map_t)key_m_xpm,
+    (xpm_map_t)key_dot_xpm, (xpm_map_t)key_comma_xpm
 };
-
-const char key_map[NUM_KEYS] = {
-    'q','w','e','r','t','y','u','i','o','p',
-    'a','s','d','f','g','h','j','k','l','c',
-    'z','x','c','v','b','n','m','.','%'
-};
-
-bool key_pressed[NUM_KEYS] = { false };
 
 void draw_keyboard() {
     // Layout
@@ -82,6 +55,7 @@ void draw_keyboard() {
     int y = 450;
     int n = 10;
     int key_id = 0;
+    bool* key_pressed = get_pressed_keys();
 
     for (int i = 0; i < 3; i++) {
         if (i == 2) n = 9;
@@ -99,22 +73,4 @@ void draw_keyboard() {
     }
 
     draw_image((xpm_map_t) space_key_xpm, 364, 615);
-}
-
-void on_key_press(char c) {
-    for (int i = 0; i < NUM_KEYS; i++) {
-        if (key_map[i] == c) {
-            key_pressed[i] = true;
-            break;
-        }
-    }
-}
-
-void on_key_release(char c) {
-    for (int i = 0; i < NUM_KEYS; i++) {
-        if (key_map[i] == c) {
-            key_pressed[i] = false;
-            break;
-        }
-    }
 }

@@ -14,7 +14,8 @@ SRCS = main.c \
        views.c \
        interrupts.c \
        state.c \
-       virtual_keyboard.c
+       virtual_keyboard_view.c \
+       virtual_keyboard_controller.c
 
 # Additional compilation flags
 CFLAGS += -pedantic

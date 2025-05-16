@@ -2,6 +2,7 @@
 #define _VIEWS_H_
 
 #include "state.h"
+#include "controllers/controllers.h"
 #include "devices/video.h"
 #include "images/home_screen.xpm"
 #include "images/typing_screen.xpm"
