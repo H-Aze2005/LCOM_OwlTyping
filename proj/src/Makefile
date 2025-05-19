@@ -4,6 +4,7 @@ PROG=proj
 .PATH: ${.CURDIR}/devices/
 .PATH: ${.CURDIR}/views/
 .PATH: ${.CURDIR}/controllers/
+.PATH: ${.CURDIR}/model/
 
 # Source code files
 SRCS = main.c \
@@ -13,9 +14,10 @@ SRCS = main.c \
        mouse.c \
        views.c \
        interrupts.c \
-       state.c \
        virtual_keyboard_view.c \
-       virtual_keyboard_controller.c
+       virtual_keyboard_controller.c \
+       cursor.c \
+       model.c \
 
 # Additional compilation flags
 CFLAGS += -pedantic

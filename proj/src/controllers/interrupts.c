@@ -1,7 +1,11 @@
 #include "interrupts.h"
-
 int framerate = 30;
 bool lb_was_pressed = false;
+
+extern struct packet mouse_packet;
+
+extern Cursor *cursor;
+
 
 int subscribe_devices() {
     if (subscribe_timer(&irq_set_timer) != 0) return 1;
@@ -24,7 +28,7 @@ void interrupts_handler(fsblkcnt_t msg_int) {
 
         if (timer_counter % (sys_hz() / framerate) == 0) {
             draw_buffer();
-            draw_cursor();
+            draw_cursor(cursor);
         } 
     }
     // Keyboard interrupt
@@ -35,6 +39,7 @@ void interrupts_handler(fsblkcnt_t msg_int) {
     // Mouse interrupt
     if (msg_int & irq_set_mouse) {
         mouse_int_h(); // Low Level
+        move_cursor(cursor, mouse_packet.delta_x, mouse_packet.delta_y); // High Level
         mouse_handle_input();
     }
 }
@@ -78,20 +83,20 @@ void mouse_handle_input() {
         lb_was_pressed = true; // Flag to notify the press was processed
         switch (current_state) {
             case HOME:
-                if (on_start_button()) set_state(TYPING);
-                if (on_top_right_button()) set_state(END);
+                if (on_start_button(cursor)) set_state(TYPING);
+                if (on_top_right_button(cursor)) set_state(END);
                 break;
             case TYPING:
-                if (on_top_right_button()) set_state(PAUSE);
+                if (on_top_right_button(cursor)) set_state(PAUSE);
                 break;
             case PAUSE:
-                if (on_continue_button()) set_state(TYPING);
-                if (on_pause_home()) set_state(HOME);
-                if (on_pause_exit()) set_state(END);
+                if (on_continue_button(cursor)) set_state(TYPING);
+                if (on_pause_home(cursor)) set_state(HOME);
+                if (on_pause_exit(cursor)) set_state(END);
                 break;
             case STATS:
-                if (on_continue_button()) set_state(TYPING);
-                if (on_top_right_button()) set_state(HOME);
+                if (on_continue_button(cursor)) set_state(TYPING);
+                if (on_top_right_button(cursor)) set_state(HOME);
                 break;
             default:
                 break;

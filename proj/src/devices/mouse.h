@@ -18,10 +18,5 @@ int (unsubscribe_mouse)();
 int (mouse_disable_data_reporting)();
 void (mouse_int_h)();
 
-bool (on_start_button)();
-bool (on_top_right_button)();
-bool (on_continue_button)();
-bool (on_pause_home)();
-bool (on_pause_exit)();
 
 #endif

@@ -1,14 +1,12 @@
 #ifndef _VIEWS_H_
 #define _VIEWS_H_
 
-#include "state.h"
-#include "controllers/controllers.h"
 #include "devices/video.h"
 #include "images/home_screen.xpm"
 #include "images/typing_screen.xpm"
 #include "images/pause_screen.xpm"
 #include "images/stats_screen.xpm"
-#include "images/cursor.xpm"
+// #include "images/cursor.xpm"
 #include "devices/mouse.h"
 
 // General function to draw current screen
