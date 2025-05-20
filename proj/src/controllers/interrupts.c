@@ -5,6 +5,7 @@ bool lb_was_pressed = false;
 extern struct packet mouse_packet;
 
 extern Cursor *cursor;
+extern TimeSelector *timeSelector;
 
 
 int subscribe_devices() {
@@ -27,8 +28,8 @@ void interrupts_handler(fsblkcnt_t msg_int) {
         timer_ih(); // Low Level
 
         if (timer_counter % (sys_hz() / framerate) == 0) {
-            draw_buffer();
             draw_cursor(cursor);
+            draw_buffer();
         } 
     }
     // Keyboard interrupt
@@ -85,6 +86,9 @@ void mouse_handle_input() {
             case HOME:
                 if (on_start_button(cursor)) set_state(TYPING);
                 if (on_top_right_button(cursor)) set_state(END);
+                if (on_30s_button(cursor)) set_time_selector_state(timeSelector, S30);
+                if (on_60s_button(cursor)) set_time_selector_state(timeSelector, S60);
+                if (on_120s_button(cursor)) set_time_selector_state(timeSelector, S120);
                 break;
             case TYPING:
                 if (on_top_right_button(cursor)) set_state(PAUSE);

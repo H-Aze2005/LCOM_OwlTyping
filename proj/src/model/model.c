@@ -3,6 +3,7 @@
 
 State current_state = HOME;
 Cursor *cursor = NULL;
+TimeSelector *timeSelector = NULL;
 
 void set_state(State state) {
   current_state = state;
@@ -10,5 +11,6 @@ void set_state(State state) {
 }
 
 void start_game() {
-  cursor = construct_cursor(500, 350);
+  cursor = construct_cursor(290, 410);
+  timeSelector = construct_TimeSelector(288, 407);
 }

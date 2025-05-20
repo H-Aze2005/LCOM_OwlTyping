@@ -1,7 +1,6 @@
 #ifndef _CURSOR_H_
 #define _CURSOR_H_
 
-#include <stdint.h>
 #include "images/cursor.xpm"
 #include "devices/video.h"
 
@@ -26,6 +25,9 @@ bool on_top_right_button(Cursor *cursor);
 bool on_continue_button(Cursor *cursor);
 bool on_pause_home(Cursor *cursor);
 bool on_pause_exit(Cursor *cursor);
+bool on_30s_button(Cursor *cursor);
+bool on_60s_button(Cursor *cursor);
+bool on_120s_button(Cursor *cursor);
 
 
 

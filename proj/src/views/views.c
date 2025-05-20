@@ -2,6 +2,7 @@
 #include "model/model.h"
 
 extern State current_state;
+extern TimeSelector *timeSelector;
 
 void draw_screen() {
     switch (current_state) {
@@ -24,6 +25,7 @@ void draw_screen() {
 
 void draw_home() {
     load_background_xpm((xpm_map_t) home_screen_xpm);
+    draw_TimeSelector(timeSelector);
     draw_background();
 }
 

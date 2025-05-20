@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <lcom/lcf.h>
 
-#include "devices/video.h"
 #include "views/views.h"
 #include "controllers/interrupts.h"
 #include "model/model.h"
@@ -20,7 +19,6 @@ int start(){
 
     start_game();
 
-    if(load_background_xpm((xpm_map_t) home_screen_xpm)) return 1;
     draw_screen(current_state);
 
     return 0;
@@ -70,8 +68,8 @@ int (proj_main_loop)(int argc, char* argv[]) {
 int main(int argc, char* argv[]) {
 
     lcf_set_language("EN-US");
-    lcf_trace_calls("/home/lcom/labs/proj/trace.txt");
-    lcf_log_output("/home/lcom/labs/proj/output.txt");
+    lcf_trace_calls("/home/lcom/labs/grupo_2leic07_1/proj/src/trace.txt");
+    lcf_log_output("/home/lcom/labs/grupo_2leic07_1/proj/src/output.txt");
   
     if (lcf_start(argc, argv)) return 1;
   

@@ -67,3 +67,15 @@ bool on_pause_exit(Cursor *cursor) {
     return (cursor->x > 573 && cursor->x < 653) && (cursor->y > 488 && cursor->y < 568);
 }
 
+bool on_30s_button(Cursor *cursor) {
+    return (cursor->x > 440 && cursor->x < 520) && (cursor->y > 417 && cursor->y < 457);
+}
+
+bool on_60s_button(Cursor *cursor) {
+    return (cursor->x > 520 && cursor->x < 600) && (cursor->y > 417 && cursor->y < 457);
+}
+
+bool on_120s_button(Cursor *cursor) {
+    return (cursor->x > 600 && cursor->x < 680) && (cursor->y > 417 && cursor->y < 457);
+}
+

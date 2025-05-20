@@ -6,7 +6,6 @@
 #include "images/typing_screen.xpm"
 #include "images/pause_screen.xpm"
 #include "images/stats_screen.xpm"
-// #include "images/cursor.xpm"
 #include "devices/mouse.h"
 
 // General function to draw current screen

@@ -18,6 +18,7 @@ SRCS = main.c \
        virtual_keyboard_controller.c \
        cursor.c \
        model.c \
+       time_selector.c \
 
 # Additional compilation flags
 CFLAGS += -pedantic
