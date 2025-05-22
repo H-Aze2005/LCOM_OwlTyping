@@ -1,7 +1,5 @@
 #include "virtual_keyboard_controller.h"
 
-#define NUM_KEYS 31
-
 static bool key_pressed[NUM_KEYS] = { false };
 
 static const char key_map[NUM_KEYS] = {

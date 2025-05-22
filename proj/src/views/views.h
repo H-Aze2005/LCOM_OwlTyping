@@ -10,6 +10,7 @@
 #include "images/stats_screen.xpm"
 #include "images/cursor.xpm"
 #include "devices/mouse.h"
+#include "controllers/virtual_keyboard_controller.h"
 
 // General function to draw current screen
 void draw_screen();
@@ -23,5 +24,6 @@ void draw_cursor();
 // Virtual Keyboard
 void draw_keyboard();
 void draw_keyboard_on_change(char c, bool make);
+void draw_stats_keyboard(const KeyPerformanceMap key_perf);
 
 #endif
