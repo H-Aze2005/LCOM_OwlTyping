@@ -30,6 +30,16 @@ void draw_home() {
 void draw_typing() {
     load_background_xpm((xpm_map_t) typing_screen_xpm);
     draw_background();
+
+    // Test code, please delete when merging with typing screen branch
+    char string[3] = {'A', 'f', 'j'}; // if passing an uppercase letter, it gives the lowercase xpm anyway
+    uint16_t x = 100, y = 350;
+    for (int i = 0; i < 3; i++) {
+        draw_image((xpm_map_t) get_xpm_from_char(string[i]), x, y);
+        x += 30;
+        y += 30;
+    }
+
     draw_keyboard();
 }
 
