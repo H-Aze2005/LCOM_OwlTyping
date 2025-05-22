@@ -11,6 +11,7 @@
 #include "images/cursor.xpm"
 #include "devices/mouse.h"
 #include "controllers/virtual_keyboard_controller.h"
+#include "include_xpm.h"
 
 // General function to draw current screen
 void draw_screen();
@@ -20,6 +21,8 @@ void draw_typing();
 void draw_pause();
 void draw_stats();
 void draw_cursor();
+
+void draw_stats_result(int speed, int accuracy);
 
 // Virtual Keyboard
 void draw_keyboard();

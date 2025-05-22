@@ -1,45 +1,5 @@
 #include "views.h"
 
-// Keys
-#include "images/keyboard/transparent_key.xpm"
-#include "images/keyboard/orange_key.xpm"
-#include "images/keyboard/dark_green_key.xpm"
-#include "images/keyboard/light_green_key.xpm"
-#include "images/keyboard/red_key.xpm"
-#include "images/keyboard/transparent_space.xpm"
-#include "images/keyboard/orange_space.xpm"
-
-// Letters
-#include "images/keyboard/letters/key_a.xpm"
-#include "images/keyboard/letters/key_b.xpm"
-#include "images/keyboard/letters/key_c.xpm"
-#include "images/keyboard/letters/key_cedilla.xpm"
-#include "images/keyboard/letters/key_d.xpm"
-#include "images/keyboard/letters/key_e.xpm"
-#include "images/keyboard/letters/key_f.xpm"
-#include "images/keyboard/letters/key_g.xpm"
-#include "images/keyboard/letters/key_h.xpm"
-#include "images/keyboard/letters/key_i.xpm"
-#include "images/keyboard/letters/key_j.xpm"
-#include "images/keyboard/letters/key_k.xpm"
-#include "images/keyboard/letters/key_l.xpm"
-#include "images/keyboard/letters/key_m.xpm"
-#include "images/keyboard/letters/key_n.xpm"
-#include "images/keyboard/letters/key_o.xpm"
-#include "images/keyboard/letters/key_p.xpm"
-#include "images/keyboard/letters/key_q.xpm"
-#include "images/keyboard/letters/key_r.xpm"
-#include "images/keyboard/letters/key_s.xpm"
-#include "images/keyboard/letters/key_t.xpm"
-#include "images/keyboard/letters/key_u.xpm"
-#include "images/keyboard/letters/key_v.xpm"
-#include "images/keyboard/letters/key_w.xpm"
-#include "images/keyboard/letters/key_x.xpm"
-#include "images/keyboard/letters/key_y.xpm"
-#include "images/keyboard/letters/key_z.xpm"
-#include "images/keyboard/letters/key_period.xpm"
-#include "images/keyboard/letters/key_comma.xpm"
-
 const xpm_map_t keys[] = {
     (xpm_map_t)key_q_xpm, (xpm_map_t)key_w_xpm, (xpm_map_t)key_e_xpm,
     (xpm_map_t)key_r_xpm, (xpm_map_t)key_t_xpm, (xpm_map_t)key_y_xpm,
