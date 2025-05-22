@@ -5,6 +5,7 @@ PROG=proj
 .PATH: ${.CURDIR}/views/
 .PATH: ${.CURDIR}/controllers/
 .PATH: ${.CURDIR}/utils/
+.PATH: ${.CURDIR}/texts/
 
 # Source code files
 SRCS = main.c \
@@ -18,7 +19,8 @@ SRCS = main.c \
        utils.c \
        allChars.c \
        virtual_keyboard_view.c \
-       virtual_keyboard_controller.c
+       virtual_keyboard_controller.c \
+       phrases.c
 
 # Additional compilation flags
 CFLAGS += -pedantic

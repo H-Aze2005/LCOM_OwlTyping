@@ -1,4 +1,5 @@
 #include "views.h"
+#include "texts/phrases.h"
 
 int prev_cursor_x = 500;
 int prev_cursor_y = 350;
@@ -31,14 +32,19 @@ void draw_typing() {
     load_background_xpm((xpm_map_t) typing_screen_xpm);
     draw_background();
 
-    // Test code, please delete when merging with typing screen branch
-    char string[3] = {'A', 'f', 'j'}; // if passing an uppercase letter, it gives the lowercase xpm anyway
-    uint16_t x = 100, y = 350;
+    uint16_t x = 40, y = 250;
+    //int phrase_index = 0; // Index of the phrase to display
     for (int i = 0; i < 3; i++) {
-        draw_image((xpm_map_t) get_xpm_from_char(string[i]), x, y);
-        x += 30;
-        y += 30;
+        x = 40;
+        for (int j = 0; phrases[i][j] != '\0'; j++) {
+            if (phrases[i][j] != ' ') { // Skip drawing for spaces
+                draw_image((xpm_map_t) get_xpm_from_char(phrases[i][j]), x, y);
+            }
+            x += 30; // Extra spacing for spaces
+        }
+        y += 50;
     }
+
 
     draw_keyboard();
 }
