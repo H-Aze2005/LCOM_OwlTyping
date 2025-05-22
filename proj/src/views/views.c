@@ -1,6 +1,8 @@
 #include "views.h"
 #include "texts/phrases.h"
 
+#define MAX_LETTER_HEIGHT 32
+
 int prev_cursor_x = 500;
 int prev_cursor_y = 350;
 
@@ -32,19 +34,23 @@ void draw_typing() {
     load_background_xpm((xpm_map_t) typing_screen_xpm);
     draw_background();
 
-    uint16_t x = 40, y = 250;
-    //int phrase_index = 0; // Index of the phrase to display
+    uint16_t x = 50, y = 250;
     for (int i = 0; i < 3; i++) {
-        x = 40;
+        x = 50;
         for (int j = 0; phrases[i][j] != '\0'; j++) {
             if (phrases[i][j] != ' ') { // Skip drawing for spaces
-                draw_image((xpm_map_t) get_xpm_from_char(phrases[i][j]), x, y);
+                xpm_image_t img;
+                xpm_map_t xpm = get_xpm_from_char(phrases[i][j]);
+                xpm_load(xpm, XPM_8_8_8_8, &img);
+
+                // Calculate vertical offset to align the letter
+                uint16_t y_offset = (MAX_LETTER_HEIGHT - img.height) / 2;
+                draw_image((xpm_map_t)xpm, x, y + y_offset);
             }
             x += 30; // Extra spacing for spaces
         }
         y += 50;
     }
-
 
     draw_keyboard();
 }
