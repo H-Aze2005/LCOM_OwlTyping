@@ -30,10 +30,7 @@ void draw_home() {
     draw_background();
 }
 
-void draw_typing() {
-    load_background_xpm((xpm_map_t) typing_screen_xpm);
-    draw_background();
-
+void draw_phrases() {
     uint16_t x = 50, y = 250;
     for (int i = 0; i < 3; i++) {
         x = 50;
@@ -51,6 +48,13 @@ void draw_typing() {
         }
         y += 50;
     }
+}
+
+void draw_typing() {
+    load_background_xpm((xpm_map_t) typing_screen_xpm);
+    draw_background();
+
+    draw_phrases();
 
     draw_keyboard();
 }

@@ -16,6 +16,7 @@
 void draw_screen();
 
 void draw_home();
+void draw_phrases();
 void draw_typing();
 void draw_pause();
 void draw_stats();
