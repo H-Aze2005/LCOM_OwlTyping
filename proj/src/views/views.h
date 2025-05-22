@@ -22,5 +22,6 @@ void draw_cursor();
 
 // Virtual Keyboard
 void draw_keyboard();
+void draw_keyboard_on_change(char c, bool make);
 
 #endif

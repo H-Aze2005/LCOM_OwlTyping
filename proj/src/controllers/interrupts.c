@@ -51,15 +51,13 @@ void keyboard_handle_input() {
 
             for (uint8_t i = 0; i < num_keys; i++) {
                 if (scancode[0] == key_map[i].make) {
-                    on_key_press(key_map[i].character);
+                    draw_keyboard_on_change(key_map[i].character, true);
                     break;
                 } else if (scancode[0] == key_map[i].break_) {
-                    on_key_release(key_map[i].character);
+                    draw_keyboard_on_change(key_map[i].character, false);
                     break;
                 }
             }
-
-            draw_keyboard();
             break;
         }            
         case PAUSE:

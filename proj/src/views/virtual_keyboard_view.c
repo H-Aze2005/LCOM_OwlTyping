@@ -51,6 +51,12 @@ const xpm_map_t keys[] = {
     (xpm_map_t)key_comma_xpm, (xpm_map_t)key_period_xpm
 };
 
+const char keys_chars[] = {
+    'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p',
+    'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', '*',
+    'z', 'x', 'c', 'v', 'b', 'n', 'm', '%', '.'
+};
+
 void draw_keyboard() {
     // Layout
     int x = 200;
@@ -78,5 +84,41 @@ void draw_keyboard() {
         draw_image((xpm_map_t) orange_space_xpm, 364, 615);
     } else {
         draw_image((xpm_map_t) transparent_space_xpm, 364, 615);
+    }
+}
+
+// Only redraw key that changed
+void draw_keyboard_on_change(char c, bool make) {
+    // Layout
+    int x = 200;
+    int y = 450;
+    int n = 10;
+    int key_id = 0;
+
+    if (c == '_') {
+        if (make) {
+            draw_image((xpm_map_t) orange_space_xpm, 364, 615);
+        } else {
+            draw_image((xpm_map_t) transparent_space_xpm, 364, 615);
+        }
+        return;
+    }
+
+    for (int i = 0; i < 3; i++) {
+        if (i == 2) n = 9;
+        for (int j = 0; j < n; j++, key_id++) {
+            if (keys_chars[key_id] == c) {
+                if (make) {
+                    draw_image((xpm_map_t) orange_key_xpm, x, y);
+                } else {
+                    draw_image((xpm_map_t) transparent_key_xpm, x, y);
+                }
+                draw_image(keys[i*10+j], x, y); // Key letter
+                return;
+            }
+            x += 55;
+        }
+        x = 200 + (i+1)*27;
+        y += 55;
     }
 }
