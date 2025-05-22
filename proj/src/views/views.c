@@ -5,6 +5,7 @@
 
 int prev_cursor_x = 500;
 int prev_cursor_y = 350;
+int start_line = 0; 
 
 void draw_screen() {
     switch (current_state) {
@@ -34,10 +35,13 @@ void draw_phrases() {
     uint16_t x = 50, y = 250;
     for (int i = 0; i < 3; i++) {
         x = 50;
-        for (int j = 0; phrases[i][j] != '\0'; j++) {
-            if (phrases[i][j] != ' ') { // Skip drawing for spaces
+        int phrase_index = start_line + i; // Adjust for the starting line
+        if (phrases[phrase_index] == NULL) break; // Stop if no more phrases
+
+        for (int j = 0; phrases[phrase_index][j] != '\0'; j++) {
+            if (phrases[phrase_index][j] != ' ') { // Skip drawing for spaces
                 xpm_image_t img;
-                xpm_map_t xpm = get_xpm_from_char(phrases[i][j]);
+                xpm_map_t xpm = get_xpm_from_char(phrases[phrase_index][j]);
                 xpm_load(xpm, XPM_8_8_8_8, &img);
 
                 // Calculate vertical offset to align the letter
@@ -48,6 +52,11 @@ void draw_phrases() {
         }
         y += 50;
     }
+}
+
+void next_line() {
+    start_line++;
+    draw_phrases();
 }
 
 void draw_typing() {
