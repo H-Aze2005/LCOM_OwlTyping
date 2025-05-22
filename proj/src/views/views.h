@@ -11,6 +11,7 @@
 #include "images/cursor.xpm"
 #include "utils/utils.h"
 #include "devices/mouse.h"
+#include "views/countdown_timer_view.h"
 
 // General function to draw current screen
 void draw_screen();

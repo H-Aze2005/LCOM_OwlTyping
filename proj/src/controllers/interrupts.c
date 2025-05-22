@@ -25,7 +25,8 @@ void interrupts_handler(fsblkcnt_t msg_int) {
         if (timer_counter % (sys_hz() / framerate) == 0) {
             draw_buffer();
             draw_cursor();
-        } 
+        }
+        if (timer_counter % (sys_hz()) == 0 && current_state == TYPING) draw_countdown_timer();
     }
     // Keyboard interrupt
     if (msg_int & irq_set_keyboard) {

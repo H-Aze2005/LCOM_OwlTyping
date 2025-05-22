@@ -18,7 +18,8 @@ SRCS = main.c \
        utils.c \
        allChars.c \
        virtual_keyboard_view.c \
-       virtual_keyboard_controller.c
+       virtual_keyboard_controller.c \
+       countdown_timer_view.c
 
 # Additional compilation flags
 CFLAGS += -pedantic
