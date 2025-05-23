@@ -56,7 +56,35 @@
 #include "images/chars/bright_orange_abc/y.xpm"
 #include "images/chars/bright_orange_abc/z.xpm"
 
+#include "images/chars/error_abc/a.xpm"
+#include "images/chars/error_abc/b.xpm"
+#include "images/chars/error_abc/c.xpm"
+#include "images/chars/error_abc/d.xpm"
+#include "images/chars/error_abc/e.xpm"
+#include "images/chars/error_abc/f.xpm"
+#include "images/chars/error_abc/g.xpm"
+#include "images/chars/error_abc/h.xpm"
+#include "images/chars/error_abc/i.xpm"
+#include "images/chars/error_abc/j.xpm"
+#include "images/chars/error_abc/k.xpm"
+#include "images/chars/error_abc/l.xpm"
+#include "images/chars/error_abc/m.xpm"
+#include "images/chars/error_abc/n.xpm"
+#include "images/chars/error_abc/o.xpm"
+#include "images/chars/error_abc/p.xpm"
+#include "images/chars/error_abc/q.xpm"
+#include "images/chars/error_abc/r.xpm"
+#include "images/chars/error_abc/s.xpm"
+#include "images/chars/error_abc/t.xpm"
+#include "images/chars/error_abc/u.xpm"
+#include "images/chars/error_abc/v.xpm"
+#include "images/chars/error_abc/w.xpm"
+#include "images/chars/error_abc/x.xpm"
+#include "images/chars/error_abc/y.xpm"
+#include "images/chars/error_abc/z.xpm"
+
 extern xpm_map_t dark_orange_xpms[26];
 extern xpm_map_t bright_orange_xpms[26];
+extern xpm_map_t error_xpms[26];
 
 #endif
