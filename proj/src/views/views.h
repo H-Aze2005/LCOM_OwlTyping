@@ -15,6 +15,8 @@
 // General function to draw current screen
 void draw_screen();
 
+void add_typed_char(char c);
+void draw_typed_chars();
 void draw_home();
 void draw_phrases();
 void next_line();

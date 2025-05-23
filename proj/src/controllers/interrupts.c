@@ -52,13 +52,14 @@ void keyboard_handle_input() {
             for (uint8_t i = 0; i < num_keys; i++) {
                 if (scancode[0] == key_map[i].make) {
                     on_key_press(key_map[i].character);
+                    add_typed_char(key_map[i].character);
                     break;
                 } else if (scancode[0] == key_map[i].break_) {
                     on_key_release(key_map[i].character);
                     break;
                 }
             }
-
+            draw_typed_chars();
             draw_keyboard();
             break;
         }            

@@ -6,4 +6,6 @@
 
 xpm_map_t get_xpm_from_char(char c);
 
+xpm_map_t get_bright_xpm_from_char(char c);
+
 #endif

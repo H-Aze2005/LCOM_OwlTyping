@@ -1,9 +1,46 @@
 #include "views.h"
 #include "texts/phrases.h"
+#include "utils/utils.h"
+
+#define MAX_TYPED_CHARS 256
+
+static char typed_chars[MAX_TYPED_CHARS];
+static int typed_count = 0;
 
 int prev_cursor_x = 500;
 int prev_cursor_y = 350;
 int start_line = 0; 
+
+void add_typed_char(char c) {
+    if (typed_count < MAX_TYPED_CHARS) {
+        typed_chars[typed_count++] = c;
+        printf("Added typed char: %c\n", c);
+    }
+}
+
+void draw_typed_chars() {
+    uint16_t x = 50, y = 250;
+    int char_index = 0;
+
+    for (int i = 0; i < 3; i++) {
+        x = 50;
+        int phrase_index = start_line + i;
+        if (phrases[phrase_index] == NULL) break;
+
+        for (int j = 0; phrases[phrase_index][j] != '\0'; j++) {
+            if (char_index < typed_count && typed_chars[char_index] == phrases[phrase_index][j]) {
+                xpm_image_t img;
+                xpm_map_t xpm = get_bright_xpm_from_char(typed_chars[char_index]);
+                xpm_load(xpm, XPM_8_8_8_8, &img);
+
+                draw_image((xpm_map_t)xpm, x, y);
+                char_index++;
+            }
+            x += 30;
+        }
+        y += 50;
+    }
+}
 
 void draw_screen() {
     switch (current_state) {
@@ -60,7 +97,7 @@ void draw_typing() {
     draw_background();
 
     draw_phrases();
-
+    draw_typed_chars();
     draw_keyboard();
 }
 
