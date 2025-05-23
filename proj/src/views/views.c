@@ -1,8 +1,6 @@
 #include "views.h"
 #include "texts/phrases.h"
 
-#define MAX_LETTER_HEIGHT 32
-
 int prev_cursor_x = 500;
 int prev_cursor_y = 350;
 int start_line = 0; 
@@ -44,9 +42,7 @@ void draw_phrases() {
                 xpm_map_t xpm = get_xpm_from_char(phrases[phrase_index][j]);
                 xpm_load(xpm, XPM_8_8_8_8, &img);
 
-                // Calculate vertical offset to align the letter
-                uint16_t y_offset = (MAX_LETTER_HEIGHT - img.height) / 2;
-                draw_image((xpm_map_t)xpm, x, y + y_offset);
+                draw_image((xpm_map_t)xpm, x, y); // Directly draw the image
             }
             x += 30; // Extra spacing for spaces
         }
