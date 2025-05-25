@@ -5,7 +5,7 @@
 #include "utils/utils.h"
 #include "devices/video.h"
 
-void draw_text();
-void draw_typed_chars(const char* typed_chars, int typed_count, int phrase_index);
+void draw_text(const int* shuffled_indices, int phrase_index);
+void draw_typed_chars(const char* typed_chars, int typed_count, const int* shuffled_indices, int phrase_index);
 
 #endif
