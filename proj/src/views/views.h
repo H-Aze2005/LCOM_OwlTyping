@@ -13,15 +13,12 @@
 #include "devices/mouse.h"
 #include "controllers/virtual_keyboard_controller.h"
 #include "include_xpm.h"
+#include "typing_test_view.h"
 
 // General function to draw current screen
 void draw_screen();
 
-void add_typed_char(char c);
-void draw_typed_chars();
 void draw_home();
-void draw_phrases();
-void next_line();
 void draw_typing();
 void draw_pause();
 void draw_stats();

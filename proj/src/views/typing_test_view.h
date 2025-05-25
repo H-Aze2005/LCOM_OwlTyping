@@ -1,0 +1,11 @@
+#ifndef TYPING_TEST_VIEW_H
+#define TYPING_TEST_VIEW_H
+
+#include <lcom/lcf.h>
+#include "utils/utils.h"
+#include "devices/video.h"
+
+void draw_text();
+void draw_typed_chars(const char* typed_chars, int typed_count, int phrase_index);
+
+#endif

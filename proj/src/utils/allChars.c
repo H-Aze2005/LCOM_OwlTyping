@@ -58,7 +58,7 @@ xpm_map_t bright_orange_xpms[26] = {
     (xpm_map_t)bright_orange_z_xpm,
 };
 
-xpm_map_t error_xpms[26] = {
+xpm_map_t error_xpms[27] = {
     (xpm_map_t)error_a_xpm,
     (xpm_map_t)error_b_xpm,
     (xpm_map_t)error_c_xpm,
@@ -85,4 +85,5 @@ xpm_map_t error_xpms[26] = {
     (xpm_map_t)error_x_xpm,
     (xpm_map_t)error_y_xpm,
     (xpm_map_t)error_z_xpm,
+    (xpm_map_t)error_space_xpm,
 };

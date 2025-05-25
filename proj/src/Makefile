@@ -20,7 +20,9 @@ SRCS = main.c \
        allChars.c \
        virtual_keyboard_view.c \
        virtual_keyboard_controller.c \
-       phrases.c
+       phrases.c \
+       typing_test_view.c \
+       typing_test_controller.c
 
 # Additional compilation flags
 CFLAGS += -pedantic

@@ -13,6 +13,7 @@ xpm_map_t (get_bright_xpm_from_char)(char c) {
 }
 
 xpm_map_t (get_error_xpm_from_char)(char c) {
+    if (c == '_') return error_xpms[26];
     int index = c - 97;
     if ('A' <= c && c <= 'Z') {index += 32;}
     return error_xpms[index];

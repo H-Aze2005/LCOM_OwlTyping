@@ -82,9 +82,10 @@
 #include "images/chars/error_abc/x.xpm"
 #include "images/chars/error_abc/y.xpm"
 #include "images/chars/error_abc/z.xpm"
+#include "images/chars/error_abc/space.xpm"
 
 extern xpm_map_t dark_orange_xpms[26];
 extern xpm_map_t bright_orange_xpms[26];
-extern xpm_map_t error_xpms[26];
+extern xpm_map_t error_xpms[27];
 
 #endif

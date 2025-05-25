@@ -51,15 +51,15 @@ void keyboard_handle_input() {
 
             for (uint8_t i = 0; i < num_keys; i++) {
                 if (scancode[0] == key_map[i].make) {
-                    add_typed_char(key_map[i].character);
-                    draw_keyboard_on_change(key_map[i].character, true);
+                    char c = key_map[i].character;
+                    type_char(c);
+                    draw_keyboard_on_change(c, true);
                     break;
                 } else if (scancode[0] == key_map[i].break_) {
                     draw_keyboard_on_change(key_map[i].character, false);
                     break;
                 }
             }
-            draw_typed_chars();
             break;
         }            
         case PAUSE:
@@ -78,7 +78,10 @@ void mouse_handle_input() {
         lb_was_pressed = true; // Flag to notify the press was processed
         switch (current_state) {
             case HOME:
-                if (on_start_button()) set_state(TYPING);
+                if (on_start_button()) {
+                    set_state(TYPING);
+                    start_typing_test();
+                }
                 if (on_top_right_button()) set_state(END);
                 break;
             case TYPING:
