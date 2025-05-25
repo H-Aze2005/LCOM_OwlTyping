@@ -1,5 +1,5 @@
 /* XPM */
-static char *dark_green_key[] = {
+static char *dark_green_key_xpm[] = {
 /* columns rows colors chars-per-pixel */
 "50 50 28 1 ",
 "  c #115C1C",
