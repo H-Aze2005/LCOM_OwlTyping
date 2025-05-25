@@ -40,7 +40,8 @@ static const KeyMapEntry key_map[] = {
     {MKEY_Z, BKEY_Z, 'z'},
     {MKEY_COMMA, BKEY_COMMA, '%'}, // '%' -> ','
     {MKEY_PERIOD, BKEY_PERIOD, '.'},
-    {MKEY_SPACE, BKEY_SPACE, '_'}
+    {MKEY_SPACE, BKEY_SPACE, '_'},
+    {MKEY_BACKSPACE, BKEY_BACKSPACE, '-'}
 };
 
 #endif

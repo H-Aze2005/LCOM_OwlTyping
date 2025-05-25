@@ -8,6 +8,7 @@
 #define START_Y 200
 
 void draw_text(int phrase_index) {
+    redraw_background(START_X, START_Y, MAX_LINE_CHARS * CHAR_WIDTH, LINE_HEIGHT * 3);
     uint16_t x = START_X, y = START_Y;
     for (int i = 0; i < 3; i++) {
         x = 50;

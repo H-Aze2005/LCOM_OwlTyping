@@ -22,9 +22,18 @@ void start_typing_test() {
 }
 
 void type_char(char c) {
-    if (typed_count >= MAX_TYPED_CHARS) return;
+    if (c == '-') { // Backspace
+        if (typed_count > 0) {
+            typed_count--;
+            typed_chars[typed_count] = '\0'; // Optional, for clarity
+        }
+        draw_text(phrase_index); // Redraw background text
+    } else {
+        if (typed_count < MAX_TYPED_CHARS) {
+            typed_chars[typed_count++] = c;
+        }
+    }
 
-    typed_chars[typed_count++] = c;
     draw_typed_chars(typed_chars, typed_count, phrase_index);
 }
 
