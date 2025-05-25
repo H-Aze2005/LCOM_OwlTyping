@@ -29,7 +29,16 @@ void draw_text(const int* shuffled_indices, int phrase_index) {
 }
 
 void draw_typed_chars(const char* typed_chars, int typed_count, const int* shuffled_indices, int phrase_index) {
-    int char_global_index = 0;
+    int offset = 0;
+
+    // Calculate offset by summing lengths of all hidden phrases
+    for (int i = 0; i < phrase_index; i++) {
+        int idx = shuffled_indices[i];
+        if (phrases[idx] == NULL) break;
+        offset += strlen(phrases[idx]);
+    }
+
+    int char_global_index = offset;  // Start reading typed_chars from this index
 
     for (int i = 0; i < 3; i++) {
         uint16_t x = START_X;

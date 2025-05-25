@@ -69,7 +69,7 @@ void keyboard_handle_input() {
         default:
             break;
     }
-    printf("Key scancode: %x \n", scancode[0] & 0xFF);
+    //printf("Key scancode: %x \n", scancode[0] & 0xFF);
 }
 
 void mouse_handle_input() {
