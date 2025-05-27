@@ -14,6 +14,7 @@
 #include "controllers/virtual_keyboard_controller.h"
 #include "include_xpm.h"
 #include "typing_test_view.h"
+#include "views/countdown_timer_view.h"
 
 // General function to draw current screen
 void draw_screen();

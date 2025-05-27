@@ -2,6 +2,7 @@
 
 int framerate = 30;
 bool lb_was_pressed = false;
+unsigned int countdown_frame = 0; // value of sys_hz when countdown timer starts
 
 int subscribe_devices() {
     if (subscribe_timer(&irq_set_timer) != 0) return 1;
@@ -25,7 +26,8 @@ void interrupts_handler(fsblkcnt_t msg_int) {
         if (timer_counter % (sys_hz() / framerate) == 0) {
             draw_buffer();
             draw_cursor();
-        } 
+        }
+        if (timer_counter % sys_hz() == countdown_frame && current_state == TYPING) draw_countdown_timer();
     }
     // Keyboard interrupt
     if (msg_int & irq_set_keyboard) {
@@ -79,6 +81,8 @@ void mouse_handle_input() {
         switch (current_state) {
             case HOME:
                 if (on_start_button()) {
+                    countdown_init(3); // dependant on the selected duration in time_picker
+                    countdown_frame = timer_counter % sys_hz();
                     set_state(TYPING);
                     start_typing_test();
                 }
@@ -88,12 +92,19 @@ void mouse_handle_input() {
                 if (on_top_right_button()) set_state(PAUSE);
                 break;
             case PAUSE:
-                if (on_continue_button()) set_state(TYPING);
-                if (on_pause_home()) set_state(HOME);
+                if (on_continue_button()) {
+                    countdown_frame = timer_counter % sys_hz();
+                    set_state(TYPING);
+                }
+                    if (on_pause_home()) set_state(HOME);
                 if (on_pause_exit()) set_state(END);
                 break;
             case STATS:
-                if (on_continue_button()) set_state(TYPING);
+                if (on_continue_button()) {
+                    countdown_init(20); // dependant on the selected duration in time_picker
+                    countdown_frame = timer_counter % sys_hz();
+                    set_state(TYPING);
+                }
                 if (on_top_right_button()) set_state(HOME);
                 break;
             default:
