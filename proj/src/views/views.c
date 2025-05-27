@@ -30,7 +30,6 @@ void draw_home() {
 void draw_typing() {
     load_background_xpm((xpm_map_t) typing_screen_xpm);
     draw_background();
-    countdown_init(20); // dependant on the selected duration in time_picker
     draw_countdown_timer();
 
     // Test code, please delete when merging with typing screen branch

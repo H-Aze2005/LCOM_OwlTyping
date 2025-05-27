@@ -19,7 +19,7 @@ int (proj_main_loop)(int argc, char* argv[]) {
     if (mouse_enable_data_reporting() != 0) return 1;
 
     load_background_xpm((xpm_map_t) home_screen_xpm);
-    draw_screen(current_state);
+    draw_screen();
 
     //uint8_t irq_set_keyboard;
     int ipc_status, r;
