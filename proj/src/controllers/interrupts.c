@@ -95,6 +95,7 @@ void mouse_handle_input() {
                 if (on_continue_button()) {
                     countdown_frame = timer_counter % sys_hz();
                     set_state(TYPING);
+                    resume_typing_test();
                 }
                     if (on_pause_home()) set_state(HOME);
                 if (on_pause_exit()) set_state(END);
@@ -104,6 +105,7 @@ void mouse_handle_input() {
                     countdown_init(20); // dependant on the selected duration in time_picker
                     countdown_frame = timer_counter % sys_hz();
                     set_state(TYPING);
+                    start_typing_test();
                 }
                 if (on_top_right_button()) set_state(HOME);
                 break;

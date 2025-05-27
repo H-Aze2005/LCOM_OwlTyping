@@ -42,6 +42,11 @@ void start_typing_test() {
     draw_typed_chars(typed_chars, typed_count, shuffled_indices, phrase_index);
 }
 
+void resume_typing_test() {
+    draw_text(shuffled_indices, phrase_index);
+    draw_typed_chars(typed_chars, typed_count, shuffled_indices, phrase_index);
+}
+
 void go_to_next_line() {
     int current_len = strlen(phrases[shuffled_indices[typing_phrase_index]]);
     char_index += current_len;  // Move to next phrase's starting index
