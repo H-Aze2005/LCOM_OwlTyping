@@ -8,6 +8,7 @@ void start_typing_test(int time);
 void resume_typing_test();
 void type_char(char c);
 void go_to_next_line();
+void calculate_stats();
 void countdown_tick();
 
 #endif

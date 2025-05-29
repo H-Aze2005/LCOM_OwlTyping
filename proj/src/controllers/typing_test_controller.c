@@ -22,6 +22,10 @@ static int start_frame = 0;
 
 extern int timer_counter;
 
+// Stats
+static int final_wpm = 0;
+static int final_accuracy = 0;
+
 static void shuffle_indices() {
     for (int i = 0; i < TOTAL_PHRASES; ++i) {
         shuffled_indices[i] = i;
@@ -96,6 +100,35 @@ void type_char(char c) {
     draw_typed_chars(typed_chars, typed_count, shuffled_indices, phrase_index);
 }
 
+void calculate_stats() {
+    int correct_chars = 0;
+    int total_chars = typed_count;
+
+    int index_in_typed = 0;
+
+    for (int i = 0; i <= typing_phrase_index; ++i) {
+        const char* phrase = phrases[shuffled_indices[i]];
+        int phrase_len = strlen(phrase);
+
+        for (int j = 0; j < phrase_len && index_in_typed < typed_count; ++j, ++index_in_typed) {
+            if (typed_chars[index_in_typed] == phrase[j]) {
+                correct_chars++;
+            }
+        }
+    }
+
+    // Avoid divide-by-zero
+    if (total_chars == 0) {
+        final_accuracy = 0;
+    } else {
+        final_accuracy = (correct_chars * 100) / total_chars;
+    }
+
+    final_wpm = (int)((total_chars / 5.0f) / (initial_duration / 60.0f));
+
+    printf("Speed: %d | Accuracy: %d", final_wpm, final_accuracy);
+}
+
 void countdown_tick() {
     int elapsed_seconds = (timer_counter - start_frame) / sys_hz();
     remaining_time = initial_duration - elapsed_seconds;
@@ -103,6 +136,7 @@ void countdown_tick() {
     draw_countdown_timer(remaining_time);
 
     if (remaining_time < 0) {
+        calculate_stats();
         set_state(STATS);
     }
 }
