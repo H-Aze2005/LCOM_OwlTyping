@@ -1,6 +1,7 @@
 *.txt
 *.o
 .gdbinit
+.vscode
 
 # Ignore build files but include directories
 lab2

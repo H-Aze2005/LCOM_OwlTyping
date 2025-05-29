@@ -7,9 +7,8 @@
   "editor.wordWrap": "bounded",
   "editor.wordWrapColumn": 100,
   "files.associations": {
-    "*.embeddedhtml": "html",
     "*.xpm": "c",
-    "interrupts.h": "c"
+    "controllers.h": "c"
   },
   "C_Cpp_Runner.msvcBatchPath": "",
   "C_Cpp_Runner.cCompilerPath": "gcc",

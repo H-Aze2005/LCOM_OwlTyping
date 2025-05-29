@@ -9,6 +9,7 @@
 #include "virtual_keyboard_controller.h"
 #include "keyboard_map.h"
 #include "model/model.h"
+#include "controllers/typing_test_controller.h"
 
 // Global variables
 uint8_t irq_set_timer, irq_set_keyboard, irq_set_mouse;

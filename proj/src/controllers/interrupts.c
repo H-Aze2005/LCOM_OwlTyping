@@ -7,6 +7,7 @@ extern struct packet mouse_packet;
 extern Cursor *cursor;
 extern TimeSelector *timeSelector;
 
+int countdown_frame = 0; // value of sys_hz when countdown timer starts
 
 int subscribe_devices() {
     if (subscribe_timer(&irq_set_timer) != 0) return 1;
@@ -30,7 +31,8 @@ void interrupts_handler(fsblkcnt_t msg_int) {
         if (timer_counter % (sys_hz() / framerate) == 0) {
             draw_cursor(cursor);
             draw_buffer();
-        } 
+        }
+        if (timer_counter % sys_hz() == (unsigned int)countdown_frame && current_state == TYPING) draw_countdown_timer(true);
     }
     // Keyboard interrupt
     if (msg_int & irq_set_keyboard) {
@@ -57,15 +59,15 @@ void keyboard_handle_input() {
 
             for (uint8_t i = 0; i < num_keys; i++) {
                 if (scancode[0] == key_map[i].make) {
-                    on_key_press(key_map[i].character);
+                    char c = key_map[i].character;
+                    type_char(c);
+                    draw_keyboard_on_change(c, true);
                     break;
                 } else if (scancode[0] == key_map[i].break_) {
-                    on_key_release(key_map[i].character);
+                    draw_keyboard_on_change(key_map[i].character, false);
                     break;
                 }
             }
-
-            draw_keyboard();
             break;
         }            
         case PAUSE:
@@ -75,7 +77,7 @@ void keyboard_handle_input() {
         default:
             break;
     }
-    printf("Key scancode: %x \n", scancode[0] & 0xFF);
+    //printf("Key scancode: %x \n", scancode[0] & 0xFF);
 }
 
 void mouse_handle_input() {
@@ -84,22 +86,38 @@ void mouse_handle_input() {
         lb_was_pressed = true; // Flag to notify the press was processed
         switch (current_state) {
             case HOME:
-                if (on_start_button(cursor)) set_state(TYPING);
+                if (on_start_button(cursor)) {
+                    countdown_init(3); // dependant on the selected duration in time_picker
+                    countdown_frame = timer_counter % sys_hz();
+                    set_state(TYPING);
+                    start_typing_test();
+                }
                 if (on_top_right_button(cursor)) set_state(END);
                 if (on_30s_button(cursor)) set_time_selector_state(timeSelector, S30);
                 if (on_60s_button(cursor)) set_time_selector_state(timeSelector, S60);
                 if (on_120s_button(cursor)) set_time_selector_state(timeSelector, S120);
                 break;
             case TYPING:
-                if (on_top_right_button(cursor)) set_state(PAUSE);
+                if (on_top_right_button(cursor)) {
+                    countdown_frame -= timer_counter % sys_hz();
+                    set_state(PAUSE);
+                }
                 break;
             case PAUSE:
-                if (on_continue_button(cursor)) set_state(TYPING);
-                if (on_pause_home(cursor)) set_state(HOME);
+                if (on_continue_button(cursor)) {
+                    countdown_frame += (timer_counter % sys_hz());
+                    set_state(TYPING);
+                    resume_typing_test();
+                }
+                    if (on_pause_home(cursor)) set_state(HOME);
                 if (on_pause_exit(cursor)) set_state(END);
                 break;
             case STATS:
-                if (on_continue_button(cursor)) set_state(TYPING);
+                if (on_continue_button(cursor)) {
+                    countdown_init(20); // dependant on the selected duration in time_picker
+                    set_state(TYPING);
+                    start_typing_test();
+                }
                 if (on_top_right_button(cursor)) set_state(HOME);
                 break;
             default:

@@ -3,6 +3,8 @@
 
 #define MKEY_ESC 0x01
 #define BKEY_ESC 0x81
+#define MKEY_BACKSPACE 0x0E
+#define BKEY_BACKSPACE 0x8E
 
 #define MKEY_Q 0x10
 #define MKEY_W 0x11
