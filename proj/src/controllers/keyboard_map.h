@@ -1,15 +1,44 @@
+/**
+ * @file keyboard_map.h
+ * @brief Defines the mapping between keyboard scancodes and their corresponding characters.
+ *
+ * This file contains the definition of the `KeyMapEntry` structure and the static array `key_map`,
+ * which maps keyboard scancodes (make and break codes) to their respective characters.
+ */
+
 #ifndef _KEYBOARD_MAP_
 #define _KEYBOARD_MAP_
 
 #include <lcom/lcf.h>
 #include "devices/keyboard_layout.h"
 
+/**
+ * @struct KeyMapEntry
+ * @brief Represents a mapping between keyboard scancodes and a character.
+ *
+ * @var KeyMapEntry::make
+ * The make code of the key.
+ * @var KeyMapEntry::break_
+ * The break code of the key.
+ * @var KeyMapEntry::character
+ * The character associated with the key.
+ */
 typedef struct {
-    uint8_t make;
-    uint8_t break_;
-    char character;
+    uint8_t make;       /**< Make code of the key. */
+    uint8_t break_;     /**< Break code of the key. */
+    char character;     /**< Character associated with the key. */
 } KeyMapEntry;
 
+/**
+ * @brief Static array defining the mapping between scancodes and characters.
+ *
+ * Each entry in the array maps a key's make and break codes to its corresponding character.
+ * Special characters are represented as follows:
+ * - '*' represents 'ç'
+ * - '%' represents ','
+ * - '_' represents space
+ * - '-' represents backspace
+ */
 static const KeyMapEntry key_map[] = {
     {MKEY_A, BKEY_A, 'a'},
     {MKEY_B, BKEY_B, 'b'},
@@ -38,10 +67,10 @@ static const KeyMapEntry key_map[] = {
     {MKEY_X, BKEY_X, 'x'},
     {MKEY_Y, BKEY_Y, 'y'},
     {MKEY_Z, BKEY_Z, 'z'},
-    {MKEY_COMMA, BKEY_COMMA, '%'}, // '%' -> ','
+    {MKEY_COMMA, BKEY_COMMA, '%'},          /**< '%' -> ',' */
     {MKEY_PERIOD, BKEY_PERIOD, '.'},
-    {MKEY_SPACE, BKEY_SPACE, '_'},
-    {MKEY_BACKSPACE, BKEY_BACKSPACE, '-'}
+    {MKEY_SPACE, BKEY_SPACE, '_'},          /**< '_' -> space */
+    {MKEY_BACKSPACE, BKEY_BACKSPACE, '-'}   /**< '-' -> backspace */
 };
 
 #endif
