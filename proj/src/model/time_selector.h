@@ -22,5 +22,6 @@ TimeSelector *construct_TimeSelector(int16_t x, int16_t y);
 void destroy_TimeSelector(TimeSelector *timeSelector);
 void draw_TimeSelector(TimeSelector *timeSelector);
 void set_time_selector_state(TimeSelector *timeSelector, SelectorState state);
+int get_selected_time(TimeSelector *timeSelector);
 
 #endif

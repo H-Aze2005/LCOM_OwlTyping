@@ -89,7 +89,7 @@ void mouse_handle_input() {
                 if (on_start_button(cursor)) {
                     countdown_frame = timer_counter % sys_hz();
                     set_state(TYPING);
-                    start_typing_test(30);
+                    start_typing_test(get_selected_time(timeSelector));
                 }
                 if (on_top_right_button(cursor)) set_state(END);
                 if (on_30s_button(cursor)) set_time_selector_state(timeSelector, S30);
@@ -114,7 +114,7 @@ void mouse_handle_input() {
             case STATS:
                 if (on_continue_button(cursor)) {
                     set_state(TYPING);
-                    start_typing_test(30);
+                    start_typing_test(get_selected_time(timeSelector));
                 }
                 if (on_top_right_button(cursor)) set_state(HOME);
                 break;
