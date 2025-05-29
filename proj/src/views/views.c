@@ -61,7 +61,7 @@ void draw_stats() {
     };
 
     draw_stats_keyboard(perf_map);
-    draw_stats_result(122, 99);
+    draw_stats_result(final_wpm, final_accuracy);
 }
 
 

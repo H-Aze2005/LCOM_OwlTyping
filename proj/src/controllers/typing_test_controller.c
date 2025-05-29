@@ -23,8 +23,8 @@ static int start_frame = 0;
 extern int timer_counter;
 
 // Stats
-static int final_wpm = 0;
-static int final_accuracy = 0;
+int final_wpm = 0;
+int final_accuracy = 0;
 
 static void shuffle_indices() {
     for (int i = 0; i < TOTAL_PHRASES; ++i) {
@@ -125,8 +125,6 @@ void calculate_stats() {
     }
 
     final_wpm = (int)((total_chars / 5.0f) / (initial_duration / 60.0f));
-
-    printf("Speed: %d | Accuracy: %d", final_wpm, final_accuracy);
 }
 
 void countdown_tick() {
