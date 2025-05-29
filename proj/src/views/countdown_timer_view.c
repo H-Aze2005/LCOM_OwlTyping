@@ -15,7 +15,7 @@ const xpm_map_t countdown_keys[10] = {
     (xpm_map_t)count_down_9_xpm,
 };
 
-void draw_countdown_timer() {
+void draw_countdown_timer(bool interrupt) {
     if (remaining_time <= -1) {
         draw_image((xpm_map_t)count_down_empty_xpm, 50, 50);
         set_state(STATS);
@@ -27,7 +27,7 @@ void draw_countdown_timer() {
     draw_image(countdown_keys[(remaining_time%100)/10], 90, 50);
     draw_image(countdown_keys[remaining_time%10], 130, 50);
     draw_image((xpm_map_t)count_down_s_xpm, 170, 73);
-    remaining_time -= 1;
+    if (interrupt) remaining_time -= 1;
 }
 
 void countdown_init(int duration) {

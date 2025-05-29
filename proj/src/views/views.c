@@ -32,7 +32,7 @@ void draw_home() {
 void draw_typing() {
     load_background_xpm((xpm_map_t) typing_screen_xpm);
     draw_background();
-    draw_countdown_timer();
+    draw_countdown_timer(false);
 
     //draw_text();
     draw_keyboard();
@@ -41,6 +41,7 @@ void draw_typing() {
 void draw_pause() {
     load_background_xpm((xpm_map_t) pause_screen_xpm);
     draw_background();
+    draw_countdown_timer(false);
 }
 
 void draw_stats() {
