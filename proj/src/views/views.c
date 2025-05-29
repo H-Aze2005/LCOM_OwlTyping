@@ -105,7 +105,7 @@ static void draw_stats_number(int value, int x_start, int y) {
 
     // Draw digits from left to right
     for (int i = num_digits - 1; i >= 0; i--) {
-        draw_image(get_digit_xpm(digits[i]), x, y);
+        draw_image_to_both(get_digit_xpm(digits[i]), x, y);
         x += 65;
     }
 }
@@ -113,9 +113,9 @@ static void draw_stats_number(int value, int x_start, int y) {
 void draw_stats_result(int speed, int accuracy) {
     // Speed section
     draw_stats_number(speed, 260, 240);
-    draw_image((xpm_map_t)stats_wpm_xpm, 260 + 65 * ((speed >= 100) ? 3 : (speed >= 10) ? 2 : 1), 290);
+    draw_image_to_both((xpm_map_t)stats_wpm_xpm, 260 + 65 * ((speed >= 100) ? 3 : (speed >= 10) ? 2 : 1), 290);
 
     // Accuracy section
     draw_stats_number(accuracy, 570, 240);
-    draw_image((xpm_map_t)stats_percentage_xpm, 570 + 65 * ((accuracy >= 100) ? 3 : (accuracy >= 10) ? 2 : 1), 290);
+    draw_image_to_both((xpm_map_t)stats_percentage_xpm, 570 + 65 * ((accuracy >= 100) ? 3 : (accuracy >= 10) ? 2 : 1), 290);
 }

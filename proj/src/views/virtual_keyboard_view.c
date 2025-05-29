@@ -105,8 +105,8 @@ void draw_stats_keyboard(const KeyPerformanceMap key_perf) {
         if (row == 2) n = 9;
 
         for (int col = 0; col < n; col++, key_index++) {
-            draw_image(get_colored_key_xpm(key_perf[key_index]), x, y); // Colored base
-            draw_image(keys[key_index], x, y); // Letter on top
+            draw_image_to_both(get_colored_key_xpm(key_perf[key_index]), x, y); // Colored base
+            draw_image_to_both(keys[key_index], x, y); // Letter on top
             x += 55;
         }
 
@@ -115,5 +115,5 @@ void draw_stats_keyboard(const KeyPerformanceMap key_perf) {
     }
 
     // Draw space
-    draw_image((xpm_map_t) transparent_space_xpm, 364, 640);
+    draw_image_to_both((xpm_map_t) transparent_space_xpm, 364, 640);
 }

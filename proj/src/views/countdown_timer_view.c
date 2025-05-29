@@ -17,16 +17,16 @@ const xpm_map_t countdown_keys[10] = {
 
 void draw_countdown_timer(bool interrupt) {
     if (remaining_time <= -1) {
-        draw_image((xpm_map_t)count_down_empty_xpm, 50, 50);
+        draw_image_to_both((xpm_map_t)count_down_empty_xpm, 50, 50);
         set_state(STATS);
         return;
     }
 
-    draw_image((xpm_map_t)count_down_empty_xpm, 50, 50);
-    draw_image(countdown_keys[remaining_time/100], 50, 50);
-    draw_image(countdown_keys[(remaining_time%100)/10], 90, 50);
-    draw_image(countdown_keys[remaining_time%10], 130, 50);
-    draw_image((xpm_map_t)count_down_s_xpm, 170, 73);
+    draw_image_to_both((xpm_map_t)count_down_empty_xpm, 50, 50);
+    draw_image_to_both(countdown_keys[remaining_time/100], 50, 50);
+    draw_image_to_both(countdown_keys[(remaining_time%100)/10], 90, 50);
+    draw_image_to_both(countdown_keys[remaining_time%10], 130, 50);
+    draw_image_to_both((xpm_map_t)count_down_s_xpm, 170, 73);
     if (interrupt) remaining_time -= 1;
 }
 
