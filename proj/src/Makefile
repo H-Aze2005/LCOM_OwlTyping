@@ -16,14 +16,13 @@ SRCS = main.c \
        mouse.c \
        views.c \
        interrupts.c \
-       state.c \
        utils.c \
        allChars.c \
        virtual_keyboard_view.c \
        virtual_keyboard_controller.c \
        cursor.c \
        model.c \
-       time_selector.c \ \
+       time_selector.c \
        phrases.c \
        typing_test_view.c \
        typing_test_controller.c \

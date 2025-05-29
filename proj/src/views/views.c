@@ -68,12 +68,6 @@ void draw_stats() {
     draw_stats_result(122, 99);
 }
 
-void draw_cursor() {
-    redraw_background(prev_cursor_x, prev_cursor_y, 27, 29);
-    draw_image((xpm_map_t) cursor_xpm, cursor_x, cursor_y);
-    prev_cursor_x = cursor_x;
-    prev_cursor_y = cursor_y;
-}
 
 // Stats page components
 static xpm_map_t get_digit_xpm(int digit) {

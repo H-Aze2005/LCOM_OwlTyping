@@ -1,4 +1,3 @@
-#include "controllers.h"
 #include "views/typing_test_view.h"
 #include "texts/phrases.h"
 #include <string.h>
