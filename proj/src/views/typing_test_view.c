@@ -8,7 +8,7 @@
 #define START_Y 200
 
 void draw_text(const int* shuffled_indices, int phrase_index) {
-    redraw_background(START_X, START_Y, MAX_LINE_CHARS * CHAR_WIDTH, LINE_HEIGHT * 3);
+    draw_rectangle_background(START_X, START_Y, MAX_LINE_CHARS * CHAR_WIDTH, LINE_HEIGHT * 3);
     uint16_t x = START_X, y = START_Y;
 
     for (int i = 0; i < 3; i++) {

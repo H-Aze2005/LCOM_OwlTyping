@@ -16,7 +16,6 @@
 #include "images/chars/count_down_numbers/8.xpm"
 #include "images/chars/count_down_numbers/9.xpm"
 #include "images/chars/count_down_numbers/s.xpm"
-#include "images/chars/count_down_numbers/empty.xpm"
 
 extern xpm_map_t countdown_keys[10];
 

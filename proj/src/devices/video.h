@@ -15,5 +15,6 @@ int (load_background_xpm)(xpm_map_t xpm);
 void (draw_buffer)();
 void (draw_background)();
 int (redraw_background)(uint16_t x, uint16_t y, uint16_t width, uint16_t height);
+int (draw_rectangle_background)(uint16_t x, uint16_t y, uint16_t width, uint16_t height);
 
 #endif

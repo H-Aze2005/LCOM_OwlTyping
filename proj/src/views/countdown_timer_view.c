@@ -16,7 +16,7 @@ const xpm_map_t countdown_keys[10] = {
 };
 
 void draw_countdown_timer(int remaining_time) {
-    draw_image_to_both((xpm_map_t)count_down_empty_xpm, 50, 50);
+    draw_rectangle_background(50, 50, 150, 50);
 
     if (remaining_time <= -1) return;
 
