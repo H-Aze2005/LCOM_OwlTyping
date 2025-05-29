@@ -3,6 +3,7 @@
 static void *video_mem;
 static void *double_buffer;
 static void *background_buffer;
+static void *intermediate_buffer;
 static vbe_mode_info_t vmi; // Video Mode Info
 
 unsigned int x_resolution;
@@ -37,6 +38,7 @@ int video_init(uint16_t mode) {
 
     double_buffer = malloc(vram_size);
     background_buffer = malloc(vram_size);
+    intermediate_buffer = malloc(vram_size);
 
     // Set video mode
     reg86_t reg86;
@@ -100,6 +102,12 @@ int draw_image(xpm_map_t xpm, uint16_t x, uint16_t y) {
     return draw_xpm(xpm, x, y, double_buffer);
 }
 
+int draw_image_to_both(xpm_map_t xpm, uint16_t x, uint16_t y) {
+    if(draw_xpm(xpm, x, y, background_buffer))return 1;
+    if(draw_xpm(xpm, x, y, double_buffer))return 1;
+    return 0;
+}
+
 // Load new screen background
 int load_background_xpm(xpm_map_t xpm) {
     return draw_xpm(xpm, 0, 0, background_buffer);
@@ -128,3 +136,36 @@ int redraw_background(uint16_t x, uint16_t y, uint16_t width, uint16_t height) {
     }
     return 0;
 }
+
+
+// int redraw_background(uint16_t x, uint16_t y, uint16_t width, uint16_t height) {
+//     if (x + width > x_resolution || y + height > y_resolution) return 1; // Check if pixels are valid
+
+//     for (int row = y; row < y + height; row++) {
+//         for (int col = x; col < x + width; col++) {
+//             // 1. Get pixel from background_buffer
+//             uint8_t* bg_pixel_ptr = (uint8_t*)background_buffer + (row * x_resolution + col) * bytes_pixel;
+//             uint32_t bg_color;
+//             memcpy(&bg_color, bg_pixel_ptr, bytes_pixel);
+
+//             // Start by drawing the background pixel to the double_buffer
+//             if (fill_pixel(col, row, bg_color, double_buffer) != 0) return 1;
+
+//             // 2. Get pixel from intermediate_buffer
+//             uint8_t* int_pixel_ptr = (uint8_t*)intermediate_buffer + (row * x_resolution + col) * bytes_pixel;
+
+//             if (int_pixel_ptr == NULL) {
+                
+//                 printf("color: not\n");
+//             }
+//             uint32_t int_color;
+//             memcpy(&int_color, int_pixel_ptr, bytes_pixel);
+//             // 3. Composite intermediate_pixel onto double_buffer (if not "transparent")
+//             // Adhering to the convention: alpha 0xFF is transparent.
+//             if (int_color != 0xef000000) {
+//                 if (fill_pixel(col, row, int_color, double_buffer) != 0) return 1;
+//             }
+//         }
+//     }
+//     return 0;
+// }

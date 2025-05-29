@@ -19,7 +19,7 @@ void draw_text(const int* shuffled_indices, int phrase_index) {
 
         for (int j = 0; phrases[idx][j] != '\0'; j++) {
             if (phrases[idx][j] != '_') {
-                draw_image((xpm_map_t)get_xpm_from_char(phrases[idx][j]), x, y);
+                draw_image_to_both((xpm_map_t)get_xpm_from_char(phrases[idx][j]), x, y);
             }
             x += CHAR_WIDTH;
         }
@@ -54,9 +54,9 @@ void draw_typed_chars(const char* typed_chars, int typed_count, const int* shuff
             char expected = phrases[idx][j];
 
             if (typed == expected) {
-                if (typed != '_') draw_image((xpm_map_t)get_bright_xpm_from_char(typed), x, y);
+                if (typed != '_') draw_image_to_both((xpm_map_t)get_bright_xpm_from_char(typed), x, y);
             } else {
-                draw_image((xpm_map_t)get_error_xpm_from_char(expected), x, y);
+                draw_image_to_both((xpm_map_t)get_error_xpm_from_char(expected), x, y);
             }
 
             x += CHAR_WIDTH;

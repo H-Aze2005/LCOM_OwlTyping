@@ -1,7 +1,6 @@
-#include "controllers.h"
 #include "views/typing_test_view.h"
 #include "texts/phrases.h"
-#include "state.h"
+#include "model/model.h"
 #include "views/countdown_timer_view.h"
 #include <string.h>
 #include <stdio.h>

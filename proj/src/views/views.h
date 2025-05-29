@@ -1,14 +1,11 @@
 #ifndef _VIEWS_H_
 #define _VIEWS_H_
 
-#include "state.h"
-#include "controllers/controllers.h"
 #include "devices/video.h"
 #include "images/home_screen.xpm"
 #include "images/typing_screen.xpm"
 #include "images/pause_screen.xpm"
 #include "images/stats_screen.xpm"
-#include "images/cursor.xpm"
 #include "utils/utils.h"
 #include "devices/mouse.h"
 #include "controllers/virtual_keyboard_controller.h"
@@ -23,7 +20,6 @@ void draw_home();
 void draw_typing();
 void draw_pause();
 void draw_stats();
-void draw_cursor();
 
 void draw_stats_result(int speed, int accuracy);
 

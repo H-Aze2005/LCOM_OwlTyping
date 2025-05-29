@@ -3,7 +3,7 @@
 
 #include "devices/timer.h"
 #include "devices/video.h"
-#include "state.h"
+#include "model/model.h"
 
 #include "images/chars/count_down_numbers/0.xpm"
 #include "images/chars/count_down_numbers/1.xpm"

@@ -16,7 +16,7 @@ const xpm_map_t countdown_keys[10] = {
 };
 
 void draw_countdown_timer(int remaining_time) {
-    redraw_background(50, 50, 150, 50);
+    draw_image_to_both((xpm_map_t)count_down_empty_xpm, 50, 50);
 
     if (remaining_time <= -1) return;
 
@@ -39,11 +39,11 @@ void draw_countdown_timer(int remaining_time) {
 
     // Draw digits from left to right
     for (int i = num_digits - 1; i >= 0; i--) {
-        draw_image(countdown_keys[digits[i]], x, y);
+        draw_image_to_both(countdown_keys[digits[i]], x, y);
         x += 35;
     }
 
-    draw_image((xpm_map_t)count_down_s_xpm, x, 73);
+    draw_image_to_both((xpm_map_t)count_down_s_xpm, x, 73);
 }
 
 void countdown_init(int duration) {

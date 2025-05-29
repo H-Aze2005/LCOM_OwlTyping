@@ -1,9 +1,10 @@
 #include "views.h"
+#include "model/model.h"
 #include "texts/phrases.h"
 #include "utils/utils.h"
 
-int prev_cursor_x = 500;
-int prev_cursor_y = 350;
+extern State current_state;
+extern TimeSelector *timeSelector;
 
 void draw_screen() {
     switch (current_state) {
@@ -26,6 +27,7 @@ void draw_screen() {
 
 void draw_home() {
     load_background_xpm((xpm_map_t) home_screen_xpm);
+    draw_TimeSelector(timeSelector);
     draw_background();
 }
 
@@ -62,12 +64,6 @@ void draw_stats() {
     draw_stats_result(122, 99);
 }
 
-void draw_cursor() {
-    redraw_background(prev_cursor_x, prev_cursor_y, 27, 29);
-    draw_image((xpm_map_t) cursor_xpm, cursor_x, cursor_y);
-    prev_cursor_x = cursor_x;
-    prev_cursor_y = cursor_y;
-}
 
 // Stats page components
 static xpm_map_t get_digit_xpm(int digit) {
@@ -105,7 +101,7 @@ static void draw_stats_number(int value, int x_start, int y) {
 
     // Draw digits from left to right
     for (int i = num_digits - 1; i >= 0; i--) {
-        draw_image(get_digit_xpm(digits[i]), x, y);
+        draw_image_to_both(get_digit_xpm(digits[i]), x, y);
         x += 65;
     }
 }
@@ -113,9 +109,9 @@ static void draw_stats_number(int value, int x_start, int y) {
 void draw_stats_result(int speed, int accuracy) {
     // Speed section
     draw_stats_number(speed, 260, 240);
-    draw_image((xpm_map_t)stats_wpm_xpm, 260 + 65 * ((speed >= 100) ? 3 : (speed >= 10) ? 2 : 1), 290);
+    draw_image_to_both((xpm_map_t)stats_wpm_xpm, 260 + 65 * ((speed >= 100) ? 3 : (speed >= 10) ? 2 : 1), 290);
 
     // Accuracy section
     draw_stats_number(accuracy, 570, 240);
-    draw_image((xpm_map_t)stats_percentage_xpm, 570 + 65 * ((accuracy >= 100) ? 3 : (accuracy >= 10) ? 2 : 1), 290);
+    draw_image_to_both((xpm_map_t)stats_percentage_xpm, 570 + 65 * ((accuracy >= 100) ? 3 : (accuracy >= 10) ? 2 : 1), 290);
 }

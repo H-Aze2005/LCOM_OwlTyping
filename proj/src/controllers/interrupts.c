@@ -1,7 +1,12 @@
 #include "interrupts.h"
-
 int framerate = 30;
 bool lb_was_pressed = false;
+
+extern struct packet mouse_packet;
+
+extern Cursor *cursor;
+extern TimeSelector *timeSelector;
+
 int countdown_frame = 0; // value of sys_hz when countdown timer starts
 
 int subscribe_devices() {
@@ -24,8 +29,8 @@ void interrupts_handler(fsblkcnt_t msg_int) {
         timer_ih(); // Low Level
 
         if (timer_counter % (sys_hz() / framerate) == 0) {
+            draw_cursor(cursor);
             draw_buffer();
-            draw_cursor();
         }
         if (timer_counter % sys_hz() == 0 && current_state == TYPING) countdown_tick();
     }
@@ -37,6 +42,7 @@ void interrupts_handler(fsblkcnt_t msg_int) {
     // Mouse interrupt
     if (msg_int & irq_set_mouse) {
         mouse_int_h(); // Low Level
+        move_cursor(cursor, mouse_packet.delta_x, mouse_packet.delta_y); // High Level
         mouse_handle_input();
     }
 }
@@ -80,34 +86,37 @@ void mouse_handle_input() {
         lb_was_pressed = true; // Flag to notify the press was processed
         switch (current_state) {
             case HOME:
-                if (on_start_button()) {
+                if (on_start_button(cursor)) {
                     countdown_frame = timer_counter % sys_hz();
                     set_state(TYPING);
                     start_typing_test(30);
                 }
-                if (on_top_right_button()) set_state(END);
+                if (on_top_right_button(cursor)) set_state(END);
+                if (on_30s_button(cursor)) set_time_selector_state(timeSelector, S30);
+                if (on_60s_button(cursor)) set_time_selector_state(timeSelector, S60);
+                if (on_120s_button(cursor)) set_time_selector_state(timeSelector, S120);
                 break;
             case TYPING:
-                if (on_top_right_button()) {
+                if (on_top_right_button(cursor)) {
                     countdown_frame -= timer_counter % sys_hz();
                     set_state(PAUSE);
                 }
                 break;
             case PAUSE:
-                if (on_continue_button()) {
+                if (on_continue_button(cursor)) {
                     countdown_frame += (timer_counter % sys_hz());
                     set_state(TYPING);
                     resume_typing_test();
                 }
-                if (on_pause_home()) set_state(HOME);
-                if (on_pause_exit()) set_state(END);
+                if (on_pause_home(cursor)) set_state(HOME);
+                if (on_pause_exit(cursor)) set_state(END);
                 break;
             case STATS:
-                if (on_continue_button()) {
+                if (on_continue_button(cursor)) {
                     set_state(TYPING);
                     start_typing_test(30);
                 }
-                if (on_top_right_button()) set_state(HOME);
+                if (on_top_right_button(cursor)) set_state(HOME);
                 break;
             default:
                 break;

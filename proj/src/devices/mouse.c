@@ -76,33 +76,7 @@ void mouse_int_h() {
             if (mouse_packet.bytes[0] & BIT(5)) // Sign extend
                 mouse_packet.delta_y |= 0xFF00;
             
-            // Update cursor position
-            cursor_x += mouse_packet.delta_x;
-            if (cursor_x < 0) cursor_x = 0;
-            if (cursor_x > 1024-27) cursor_x = 1024-27;
-            cursor_y -= mouse_packet.delta_y;
-            if (cursor_y < 0) cursor_y = 0;
-            if (cursor_y > 768-29) cursor_y = 768-29;
+           
         }
     }
-}
-
-bool on_start_button() {
-    return (cursor_x > 262 && cursor_x < 762) && (cursor_y > 500 && cursor_y < 600);
-}
-
-bool on_top_right_button() {
-    return (cursor_x > 924 && cursor_x < 1004) && (cursor_y > 20 && cursor_y < 100);
-}
-
-bool on_continue_button() {
-    return (cursor_x > 312 && cursor_x < 712) && (cursor_y > 377 && cursor_y < 457);
-}
-
-bool on_pause_home() {
-    return (cursor_x > 393 && cursor_x < 473) && (cursor_y > 488 && cursor_y < 568);
-}
-
-bool on_pause_exit() {
-    return (cursor_x > 573 && cursor_x < 653) && (cursor_y > 488 && cursor_y < 568);
 }

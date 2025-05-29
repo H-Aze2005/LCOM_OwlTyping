@@ -41,11 +41,11 @@ void draw_keyboard() {
         if (i == 2) n = 9;
         for (int j = 0; j < n; j++, key_id++) {
             if (key_pressed[key_id]) {
-                draw_image((xpm_map_t) orange_key_xpm, x, y);
+                draw_image_to_both((xpm_map_t) orange_key_xpm, x, y);
             } else {
-                draw_image((xpm_map_t) transparent_key_xpm, x, y);
+                draw_image_to_both((xpm_map_t) transparent_key_xpm, x, y);
             }
-            draw_image(keys[i*10+j], x, y); // Key letter
+            draw_image_to_both(keys[i*10+j], x, y); // Key letter
             x += 55;
         }
         x = 200 + (i+1)*27;
@@ -53,9 +53,9 @@ void draw_keyboard() {
     }
 
     if (key_pressed[29]) {
-        draw_image((xpm_map_t) orange_space_xpm, 364, 615);
+        draw_image_to_both((xpm_map_t) orange_space_xpm, 364, 615);
     } else {
-        draw_image((xpm_map_t) transparent_space_xpm, 364, 615);
+        draw_image_to_both((xpm_map_t) transparent_space_xpm, 364, 615);
     }
 }
 
@@ -105,8 +105,8 @@ void draw_stats_keyboard(const KeyPerformanceMap key_perf) {
         if (row == 2) n = 9;
 
         for (int col = 0; col < n; col++, key_index++) {
-            draw_image(get_colored_key_xpm(key_perf[key_index]), x, y); // Colored base
-            draw_image(keys[key_index], x, y); // Letter on top
+            draw_image_to_both(get_colored_key_xpm(key_perf[key_index]), x, y); // Colored base
+            draw_image_to_both(keys[key_index], x, y); // Letter on top
             x += 55;
         }
 
@@ -115,5 +115,5 @@ void draw_stats_keyboard(const KeyPerformanceMap key_perf) {
     }
 
     // Draw space
-    draw_image((xpm_map_t) transparent_space_xpm, 364, 640);
+    draw_image_to_both((xpm_map_t) transparent_space_xpm, 364, 640);
 }
