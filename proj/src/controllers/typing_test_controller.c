@@ -1,6 +1,8 @@
 #include "controllers.h"
 #include "views/typing_test_view.h"
 #include "texts/phrases.h"
+#include "state.h"
+#include "views/countdown_timer_view.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -15,6 +17,12 @@ static int char_index = 0;    // Overall char index
 
 static int shuffled_indices[TOTAL_PHRASES];
 
+static int remaining_time = 0;
+static int initial_duration = 0;
+static int start_frame = 0;
+
+extern int timer_counter;
+
 static void shuffle_indices() {
     for (int i = 0; i < TOTAL_PHRASES; ++i) {
         shuffled_indices[i] = i;
@@ -28,7 +36,7 @@ static void shuffle_indices() {
     }
 }
 
-void start_typing_test() {
+void start_typing_test(int time) {
     typed_count = 0;
     phrase_index = 0;
     typing_phrase_index = 0;
@@ -38,13 +46,21 @@ void start_typing_test() {
 
     shuffle_indices();
 
+    remaining_time = time;
+    initial_duration = time;
+    start_frame = timer_counter;
+
     draw_text(shuffled_indices, phrase_index);
     draw_typed_chars(typed_chars, typed_count, shuffled_indices, phrase_index);
+    draw_countdown_timer(remaining_time);
 }
 
 void resume_typing_test() {
+    start_frame = timer_counter - (initial_duration - remaining_time) * sys_hz();
+
     draw_text(shuffled_indices, phrase_index);
     draw_typed_chars(typed_chars, typed_count, shuffled_indices, phrase_index);
+    draw_countdown_timer(remaining_time);
 }
 
 void go_to_next_line() {
@@ -79,4 +95,15 @@ void type_char(char c) {
     }
 
     draw_typed_chars(typed_chars, typed_count, shuffled_indices, phrase_index);
+}
+
+void countdown_tick() {
+    int elapsed_seconds = (timer_counter - start_frame) / sys_hz();
+    remaining_time = initial_duration - elapsed_seconds;
+
+    draw_countdown_timer(remaining_time);
+
+    if (remaining_time < 0) {
+        set_state(STATS);
+    }
 }

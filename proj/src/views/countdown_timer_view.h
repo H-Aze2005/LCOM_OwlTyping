@@ -20,10 +20,6 @@
 
 extern xpm_map_t countdown_keys[10];
 
-extern int remaining_time;
-
-void draw_countdown_timer(bool interrupt);
-
-void countdown_init(int duration);
+void draw_countdown_timer(int remaining_time);
 
 #endif
