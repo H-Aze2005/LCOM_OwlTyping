@@ -74,6 +74,7 @@ void keyboard_handle_input() {
             for (uint8_t i = 0; i < num_keys; i++) {
                 if (scancode[0] == key_map[i].make) {
                     char c = key_map[i].character;
+                    if (c == '.') continue;
                     type_char(c);
                     draw_keyboard_on_change(c, true);
                     break;
