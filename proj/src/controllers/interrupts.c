@@ -52,9 +52,20 @@ void keyboard_handle_input() {
 
     switch (current_state) {
         case HOME:
+            if (scancode[0] == BKEY_SPACE) {
+                countdown_frame = timer_counter % sys_hz();
+                set_state(TYPING);
+                start_typing_test(get_selected_time(timeSelector));
+            }
             break;
         case TYPING:
         {
+            if (scancode[0] == BKEY_PERIOD) {
+                countdown_frame -= timer_counter % sys_hz();
+                set_state(PAUSE);
+                break;
+            }
+
             const uint8_t num_keys = sizeof(key_map) / sizeof(KeyMapEntry);
 
             for (uint8_t i = 0; i < num_keys; i++) {
@@ -71,8 +82,18 @@ void keyboard_handle_input() {
             break;
         }            
         case PAUSE:
+            if (scancode[0] == BKEY_SPACE) {
+                countdown_frame += (timer_counter % sys_hz());
+                set_state(TYPING);
+                resume_typing_test();
+            }
             break;
         case STATS:
+            if (scancode[0] == BKEY_SPACE) {
+                set_state(TYPING);
+                start_typing_test(get_selected_time(timeSelector));
+            }
+            if (scancode[0] == BKEY_BACKSPACE) set_state(HOME);
             break;
         default:
             break;

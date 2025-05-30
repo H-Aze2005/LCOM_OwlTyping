@@ -47,7 +47,8 @@ void draw_typed_chars(const char* typed_chars, int typed_count, const int* shuff
         int idx = shuffled_indices[phrase_index + i];
         if (phrases[idx] == NULL) break;
 
-        for (int j = 0; phrases[idx][j] != '\0'; j++) {
+        int j = 0; // draw all chars, except the last one
+        for (; phrases[idx][j+1] != '\0'; j++) {
             if (char_global_index >= typed_count) continue;
 
             char typed = typed_chars[char_global_index];
@@ -61,6 +62,24 @@ void draw_typed_chars(const char* typed_chars, int typed_count, const int* shuff
 
             x += CHAR_WIDTH;
             char_global_index++;
+        }
+        if (x != START_X) { // <=> if not at the beginning of the line
+            // draw background rectangle to delete previous text cursor
+            draw_rectangle_background(x-CHAR_WIDTH, y, 1, LINE_HEIGHT);
+            // draw text cursor
+            draw_image((xpm_map_t)text_cursor_xpm, x, y);
+        }
+        
+        // draw last char
+        if (char_global_index < typed_count) {
+            char typed = typed_chars[char_global_index];
+            char expected = phrases[idx][j];
+
+            if (typed == expected) {
+                if (typed != '_') draw_image_to_both((xpm_map_t)get_bright_xpm_from_char(typed), x, y);
+            } else {
+                draw_image_to_both((xpm_map_t)get_error_xpm_from_char(expected), x, y);
+            }
         }
     }
 }
