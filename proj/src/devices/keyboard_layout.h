@@ -1,3 +1,11 @@
+/**
+ * @file keyboard_layout.h
+ * @brief Keyboard scan code definitions for supported keys.
+ *
+ * Defines make and break codes for each key used in the application,
+ * including letters, punctuation, and special keys (e.g., space, backspace, escape).
+ */
+
 #ifndef KEYBOARD_LAYOUT_H
 #define KEYBOARD_LAYOUT_H
 
