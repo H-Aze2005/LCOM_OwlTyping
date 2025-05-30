@@ -46,6 +46,9 @@
 #define MKEY_COMMA 0x33
 #define MKEY_PERIOD 0x34
 #define MKEY_SPACE 0x39
+#define MKEY_1 0x02
+#define MKEY_2 0x03
+#define MKEY_3 0x04
 
 #define BKEY_Q 0x90
 #define BKEY_W 0x91
@@ -77,5 +80,8 @@
 #define BKEY_COMMA 0xB3
 #define BKEY_PERIOD 0xB4
 #define BKEY_SPACE 0xB9
+#define BKEY_1 0x82
+#define BKEY_2 0x83
+#define BKEY_3 0x84
 
 #endif

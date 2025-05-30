@@ -57,6 +57,9 @@ void keyboard_handle_input() {
                 set_state(TYPING);
                 start_typing_test(get_selected_time(timeSelector));
             }
+            if (scancode[0] == BKEY_1) set_time_selector_state(timeSelector, S30);
+            if (scancode[0] == BKEY_2) set_time_selector_state(timeSelector, S60);
+            if (scancode[0] == BKEY_3) set_time_selector_state(timeSelector, S120);
             break;
         case TYPING:
         {
@@ -86,6 +89,7 @@ void keyboard_handle_input() {
                 set_state(TYPING);
                 resume_typing_test();
             }
+            if (scancode[0] == BKEY_BACKSPACE) set_state(HOME);
             break;
         case STATS:
             if (scancode[0] == BKEY_ENTER) {

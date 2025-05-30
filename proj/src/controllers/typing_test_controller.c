@@ -1,10 +1,4 @@
-#include "views/typing_test_view.h"
-#include "texts/phrases.h"
-#include "model/model.h"
-#include "views/countdown_timer_view.h"
-#include "controllers/virtual_keyboard_controller.h"
-#include <string.h>
-#include <stdio.h>
+#include "typing_test_controller.h"
 
 #define MAX_TYPED_CHARS 2048
 #define NUM_KEYS 31

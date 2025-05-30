@@ -11,6 +11,11 @@
 
 #include "views/typing_test_view.h"
 #include "views/countdown_timer_view.h"
+#include "texts/phrases.h"
+#include "model/model.h"
+#include "controllers/virtual_keyboard_controller.h"
+#include <string.h>
+#include <stdio.h>
 
 /**
  * @brief Final words per minute (WPM) after the test.

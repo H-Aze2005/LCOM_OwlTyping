@@ -36,18 +36,6 @@ typedef enum {
 typedef KeyPerformance KeyPerformanceMap[NUM_KEYS];
 
 /**
- * @brief Handles a key press event.
- * @param c The character of the key that was pressed.
- */
-void on_key_press(char c);
-
-/**
- * @brief Handles a key release event.
- * @param c The character of the key that was released.
- */
-void on_key_release(char c);
-
-/**
  * @brief Gets the array representing the pressed state of each key.
  * @return Pointer to a boolean array indicating pressed keys.
  */
