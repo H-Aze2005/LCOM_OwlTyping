@@ -25,11 +25,11 @@ int start(){
 }
 
 int end(){
-     // Disable data reporting
-    if (mouse_disable_data_reporting() != 0) return 1;
-
     // Unsubscribe to devices
     if (unsubscribe_devices() != 0) return 1;
+
+    // Disable data reporting
+    if (mouse_disable_data_reporting() != 0) return 1;
 
     // Exit Video mode
     vg_exit();
