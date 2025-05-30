@@ -1,3 +1,8 @@
+/**
+ * @file main.c
+ * @brief Entry point and main loop for the typing test application.
+ */
+
 #include <stdio.h>
 #include <lcom/lcf.h>
 
@@ -7,6 +12,10 @@
 
 extern State current_state;
 
+/**
+ * @brief Initializes video mode, mouse, and device subscriptions, then starts the game.
+ * @return 0 on success, 1 on failure.
+ */
 int start(){
     // Enter Video Mode
     if (video_init(0x118) != 0) return 1; // 24-bit color 1024x768
@@ -24,6 +33,10 @@ int start(){
     return 0;
 }
 
+/**
+ * @brief Cleans up resources, disables mouse, unsubscribes devices, and exits video mode.
+ * @return 0 on success, 1 on failure.
+ */
 int end(){
      // Disable data reporting
     if (mouse_disable_data_reporting() != 0) return 1;
@@ -36,7 +49,12 @@ int end(){
     return 0;
 }
 
-// Main Loop code
+/**
+ * @brief Main application loop. Handles device interrupts and state transitions.
+ * @param argc Argument count.
+ * @param argv Argument vector.
+ * @return 0 on success, 1 on failure.
+ */
 int (proj_main_loop)(int argc, char* argv[]) {
 
     if(start()) return 1;
@@ -65,6 +83,12 @@ int (proj_main_loop)(int argc, char* argv[]) {
     return 0;
 }
 
+/**
+ * @brief Program entry point. Initializes LCF, starts the main loop, and performs cleanup.
+ * @param argc Argument count.
+ * @param argv Argument vector.
+ * @return 0 on success, 1 on failure.
+ */
 int main(int argc, char* argv[]) {
 
     lcf_set_language("EN-US");
