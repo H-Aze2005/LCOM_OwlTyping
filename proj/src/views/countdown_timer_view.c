@@ -15,19 +15,35 @@ const xpm_map_t countdown_keys[10] = {
     (xpm_map_t)count_down_9_xpm,
 };
 
-void draw_countdown_timer(bool interrupt) {
-    if (remaining_time <= -1) {
-        draw_image_to_both((xpm_map_t)count_down_empty_xpm, 50, 50);
-        set_state(STATS);
-        return;
+void draw_countdown_timer(int remaining_time) {
+    draw_rectangle_background(50, 50, 150, 50);
+
+    if (remaining_time <= -1) return;
+
+    int digits[3];
+    int num_digits = 0;
+
+    // Split digits
+    if (remaining_time == 0) {
+        digits[0] = 0;
+        num_digits = 1;
+    } else {
+        while (remaining_time > 0 && num_digits < 3) {
+            digits[num_digits++] = remaining_time % 10;
+            remaining_time /= 10;
+        }
     }
 
-    draw_image_to_both((xpm_map_t)count_down_empty_xpm, 50, 50);
-    draw_image_to_both(countdown_keys[remaining_time/100], 50, 50);
-    draw_image_to_both(countdown_keys[(remaining_time%100)/10], 90, 50);
-    draw_image_to_both(countdown_keys[remaining_time%10], 130, 50);
-    draw_image_to_both((xpm_map_t)count_down_s_xpm, 170, 73);
-    if (interrupt) remaining_time -= 1;
+    int x = 50;
+    int y = 50;
+
+    // Draw digits from left to right
+    for (int i = num_digits - 1; i >= 0; i--) {
+        draw_image_to_both(countdown_keys[digits[i]], x, y);
+        x += 35;
+    }
+
+    draw_image_to_both((xpm_map_t)count_down_s_xpm, x, 73);
 }
 
 void countdown_init(int duration) {

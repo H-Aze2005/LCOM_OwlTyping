@@ -34,38 +34,20 @@ void draw_home() {
 void draw_typing() {
     load_background_xpm((xpm_map_t) typing_screen_xpm);
     draw_background();
-    draw_countdown_timer(false);
-
-    //draw_text();
     draw_keyboard();
 }
 
 void draw_pause() {
     load_background_xpm((xpm_map_t) pause_screen_xpm);
     draw_background();
-    draw_countdown_timer(false);
 }
 
 void draw_stats() {
     load_background_xpm((xpm_map_t) stats_screen_xpm);
     draw_background();
 
-    // Example stats keyboard
-    KeyPerformanceMap perf_map = {
-        KEY_EXCELLENT, KEY_GOOD, KEY_EXCELLENT,
-        KEY_BAD, KEY_GOOD, KEY_AVERAGE,
-        KEY_EXCELLENT, KEY_EXCELLENT, KEY_GOOD,
-        KEY_BAD, KEY_GOOD, KEY_EXCELLENT,
-        KEY_EXCELLENT,  KEY_BAD, KEY_EXCELLENT,
-        KEY_GOOD, KEY_EXCELLENT, KEY_AVERAGE,
-        KEY_GOOD, KEY_EXCELLENT, KEY_GOOD,
-        KEY_EXCELLENT,  KEY_AVERAGE, KEY_GOOD,
-        KEY_GOOD, KEY_BAD, KEY_EXCELLENT,
-        KEY_AVERAGE, KEY_BAD
-    };
-
     draw_stats_keyboard(perf_map);
-    draw_stats_result(122, 99);
+    draw_stats_result(final_wpm, final_accuracy);
 }
 
 

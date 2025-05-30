@@ -32,7 +32,7 @@ void interrupts_handler(fsblkcnt_t msg_int) {
             draw_cursor(cursor);
             draw_buffer();
         }
-        if (timer_counter % sys_hz() == (unsigned int)countdown_frame && current_state == TYPING) draw_countdown_timer(true);
+        if (timer_counter % sys_hz() == 0 && current_state == TYPING) countdown_tick();
     }
     // Keyboard interrupt
     if (msg_int & irq_set_keyboard) {
@@ -87,10 +87,9 @@ void mouse_handle_input() {
         switch (current_state) {
             case HOME:
                 if (on_start_button(cursor)) {
-                    countdown_init(3); // dependant on the selected duration in time_picker
                     countdown_frame = timer_counter % sys_hz();
                     set_state(TYPING);
-                    start_typing_test();
+                    start_typing_test(get_selected_time(timeSelector));
                 }
                 if (on_top_right_button(cursor)) set_state(END);
                 if (on_30s_button(cursor)) set_time_selector_state(timeSelector, S30);
@@ -109,14 +108,13 @@ void mouse_handle_input() {
                     set_state(TYPING);
                     resume_typing_test();
                 }
-                    if (on_pause_home(cursor)) set_state(HOME);
+                if (on_pause_home(cursor)) set_state(HOME);
                 if (on_pause_exit(cursor)) set_state(END);
                 break;
             case STATS:
                 if (on_continue_button(cursor)) {
-                    countdown_init(20); // dependant on the selected duration in time_picker
                     set_state(TYPING);
-                    start_typing_test();
+                    start_typing_test(get_selected_time(timeSelector));
                 }
                 if (on_top_right_button(cursor)) set_state(HOME);
                 break;

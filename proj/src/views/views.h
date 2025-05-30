@@ -12,6 +12,12 @@
 #include "include_xpm.h"
 #include "typing_test_view.h"
 #include "views/countdown_timer_view.h"
+#include "controllers/typing_test_controller.h"
+
+// Global varibles
+extern int final_wpm;
+extern int final_accuracy;
+extern KeyPerformance perf_map[NUM_KEYS];
 
 // General function to draw current screen
 void draw_screen();

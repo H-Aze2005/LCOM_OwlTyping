@@ -39,3 +39,12 @@ void set_time_selector_state(TimeSelector *timeSelector, SelectorState state) {
     timeSelector->state = state;
     draw_TimeSelector(timeSelector);
 }
+
+int get_selected_time(TimeSelector *timeSelector) {
+  switch (timeSelector->state) {
+      case S30: return 30;
+      case S60: return 60;
+      case S120: return 120;
+      default: return 30; // default
+  }
+}
