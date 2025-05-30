@@ -7,8 +7,6 @@ extern struct packet mouse_packet;
 extern Cursor *cursor;
 extern TimeSelector *timeSelector;
 
-int countdown_frame = 0; // value of sys_hz when countdown timer starts
-
 int subscribe_devices() {
     if (subscribe_timer(&irq_set_timer) != 0) return 1;
     if (subscribe_keyboard(&irq_set_keyboard) != 0) return 1;
@@ -56,7 +54,6 @@ void keyboard_handle_input() {
     switch (current_state) {
         case HOME:
             if (scancode[0] == BKEY_ENTER) {
-                countdown_frame = timer_counter % sys_hz();
                 set_state(TYPING);
                 start_typing_test(get_selected_time(timeSelector));
             }
@@ -64,7 +61,6 @@ void keyboard_handle_input() {
         case TYPING:
         {
             if (scancode[0] == BKEY_PERIOD) {
-                countdown_frame -= timer_counter % sys_hz();
                 set_state(PAUSE);
                 break;
             }
@@ -87,7 +83,6 @@ void keyboard_handle_input() {
         }            
         case PAUSE:
             if (scancode[0] == BKEY_ENTER) {
-                countdown_frame += (timer_counter % sys_hz());
                 set_state(TYPING);
                 resume_typing_test();
             }
@@ -111,7 +106,6 @@ void mouse_handle_input() {
         switch (current_state) {
             case HOME:
                 if (on_start_button(cursor)) {
-                    countdown_frame = timer_counter % sys_hz();
                     set_state(TYPING);
                     start_typing_test(get_selected_time(timeSelector));
                 }
@@ -122,13 +116,11 @@ void mouse_handle_input() {
                 break;
             case TYPING:
                 if (on_top_right_button(cursor)) {
-                    countdown_frame -= timer_counter % sys_hz();
                     set_state(PAUSE);
                 }
                 break;
             case PAUSE:
                 if (on_continue_button(cursor)) {
-                    countdown_frame += (timer_counter % sys_hz());
                     set_state(TYPING);
                     resume_typing_test();
                 }
