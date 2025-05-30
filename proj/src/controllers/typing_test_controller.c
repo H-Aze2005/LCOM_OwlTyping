@@ -6,7 +6,7 @@
 #include <string.h>
 #include <stdio.h>
 
-#define MAX_TYPED_CHARS 1024
+#define MAX_TYPED_CHARS 2048
 #define NUM_KEYS 31
 
 static char typed_chars[MAX_TYPED_CHARS];
