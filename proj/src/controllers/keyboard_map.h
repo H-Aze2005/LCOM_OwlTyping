@@ -1,15 +1,39 @@
+/**
+ * @file keyboard_map.h
+ * @brief Defines the mapping between keyboard scan codes and characters.
+ *
+ * Provides the [`KeyMapEntry`](keyboard_map.h) structure and the [`key_map`](keyboard_map.h) array
+ * for mapping keyboard make/break codes to their corresponding characters.
+ */
+
 #ifndef _KEYBOARD_MAP_
 #define _KEYBOARD_MAP_
 
 #include <lcom/lcf.h>
 #include "devices/keyboard_layout.h"
 
+/**
+ * @struct KeyMapEntry
+ * @brief Represents a mapping from keyboard make/break codes to a character.
+ *
+ * @var KeyMapEntry::make
+ * Make code for the key.
+ * @var KeyMapEntry::break_
+ * Break code for the key.
+ * @var KeyMapEntry::character
+ * Character represented by the key.
+ */
 typedef struct {
-    uint8_t make;
-    uint8_t break_;
-    char character;
+    uint8_t make;      /**< Make code for the key. */
+    uint8_t break_;    /**< Break code for the key. */
+    char character;    /**< Character represented by the key. */
 } KeyMapEntry;
 
+/**
+ * @brief Array mapping keyboard make/break codes to characters.
+ *
+ * Each entry in the array corresponds to a key and its associated codes and character.
+ */
 static const KeyMapEntry key_map[] = {
     {MKEY_A, BKEY_A, 'a'},
     {MKEY_B, BKEY_B, 'b'},

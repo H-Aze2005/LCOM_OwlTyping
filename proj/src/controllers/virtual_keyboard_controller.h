@@ -1,3 +1,11 @@
+/**
+ * @file virtual_keyboard_controller.h
+ * @brief Controller for managing the state and performance of a virtual keyboard.
+ *
+ * Declares functions and types for handling key presses, releases, and tracking
+ * key performance for a virtual keyboard interface.
+ */
+
 #ifndef _VIRTUAL_KEYBOARD_CONTROLLER_
 #define _VIRTUAL_KEYBOARD_CONTROLLER_
 
@@ -5,21 +13,51 @@
 
 #define NUM_KEYS 31
 
+/**
+ * @brief Array of characters representing the keys in the virtual keyboard.
+ */
 static const char key_map_chars[NUM_KEYS];
 
+/**
+ * @enum KeyPerformance
+ * @brief Represents the performance rating for a key.
+ */
 typedef enum {
-  KEY_EXCELLENT,
-  KEY_GOOD,
-  KEY_AVERAGE,
-  KEY_BAD,
-  KEY_NO_DATA,
+  KEY_EXCELLENT,    /**< Excellent performance */
+  KEY_GOOD,         /**< Good performance */
+  KEY_AVERAGE,      /**< Average performance */
+  KEY_BAD,          /**< Bad performance */
+  KEY_NO_DATA,      /**< No data available */
 } KeyPerformance;
 
+/**
+ * @brief Array mapping each key to its performance rating.
+ */
 typedef KeyPerformance KeyPerformanceMap[NUM_KEYS];
 
+/**
+ * @brief Handles a key press event.
+ * @param c The character of the key that was pressed.
+ */
 void on_key_press(char c);
+
+/**
+ * @brief Handles a key release event.
+ * @param c The character of the key that was released.
+ */
 void on_key_release(char c);
+
+/**
+ * @brief Gets the array representing the pressed state of each key.
+ * @return Pointer to a boolean array indicating pressed keys.
+ */
 bool* get_pressed_keys();
+
+/**
+ * @brief Gets the index of a key in the key map.
+ * @param c The character of the key.
+ * @return The index of the key, or -1 if not found.
+ */
 int get_key_index(char c);
 
 #endif

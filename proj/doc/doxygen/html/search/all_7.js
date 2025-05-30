@@ -1,0 +1,24 @@
+var searchData=
+[
+  ['kbc_5fobf_0',['KBC_OBF',['../i8042_8h.html#a36930de8a703505c95fe133095dcfe06',1,'i8042.h']]],
+  ['kbc_5fout_5fbuffer_1',['KBC_OUT_BUFFER',['../i8042_8h.html#a17592db70df8b9ec9f6aece30aa095ec',1,'i8042.h']]],
+  ['kbc_5fpar_5ferr_2',['KBC_PAR_ERR',['../i8042_8h.html#aea2ef6dda1aabebf291eeee29b66c04a',1,'i8042.h']]],
+  ['kbc_5fstatus_3',['KBC_STATUS',['../i8042_8h.html#a0615d1ead5f06ae8445d2a8be8364636',1,'i8042.h']]],
+  ['kbc_5fto_5ferr_4',['KBC_TO_ERR',['../i8042_8h.html#ae31c3653f5881b02cbfdd4ccbb7ccf50',1,'i8042.h']]],
+  ['kbd_5firq_5',['KBD_IRQ',['../i8042_8h.html#a5c1072213ce8d8cd43628c4319ae0391',1,'i8042.h']]],
+  ['key_5faverage_6',['KEY_AVERAGE',['../virtual__keyboard__controller_8h.html#a9d8d9420a59bdc1b7cbc6e2200695dc2a73db2f25763f13a03980de9d5732fc6b',1,'virtual_keyboard_controller.h']]],
+  ['key_5fbad_7',['KEY_BAD',['../virtual__keyboard__controller_8h.html#a9d8d9420a59bdc1b7cbc6e2200695dc2a64e6f68fcbd170cf2d57a34c1d805ae5',1,'virtual_keyboard_controller.h']]],
+  ['key_5fexcellent_8',['KEY_EXCELLENT',['../virtual__keyboard__controller_8h.html#a9d8d9420a59bdc1b7cbc6e2200695dc2a5c874b62a01bae11cb169828b9b83eb7',1,'virtual_keyboard_controller.h']]],
+  ['key_5fgood_9',['KEY_GOOD',['../virtual__keyboard__controller_8h.html#a9d8d9420a59bdc1b7cbc6e2200695dc2afa819430dfb27568308031f155d335fe',1,'virtual_keyboard_controller.h']]],
+  ['key_5fno_5fdata_10',['KEY_NO_DATA',['../virtual__keyboard__controller_8h.html#a9d8d9420a59bdc1b7cbc6e2200695dc2a1b8926b7a0deb15f1aa611206e9a26f3',1,'virtual_keyboard_controller.h']]],
+  ['keyboard_2eh_11',['keyboard.h',['../keyboard_8h.html',1,'']]],
+  ['keyboard_5fhandle_5finput_12',['keyboard_handle_input',['../interrupts_8h.html#a041b40e9ae1f5e661c5bcd63dd36cda2',1,'interrupts.c']]],
+  ['keyboard_5fhook_5fid_13',['keyboard_hook_id',['../keyboard_8h.html#ad883cdba6fcebac1d429320f6d5ba7d5',1,'keyboard.h']]],
+  ['keyboard_5fih_14',['keyboard_ih',['../keyboard_8h.html#a6a2a6c2b64c950d09dbcc2cc52073e12',1,'keyboard.c']]],
+  ['keyboard_5flayout_2eh_15',['keyboard_layout.h',['../keyboard__layout_8h.html',1,'']]],
+  ['keyboard_5fmap_2eh_16',['keyboard_map.h',['../keyboard__map_8h.html',1,'']]],
+  ['keymapentry_17',['KeyMapEntry',['../struct_key_map_entry.html',1,'']]],
+  ['keyperformance_18',['KeyPerformance',['../virtual__keyboard__controller_8h.html#a9d8d9420a59bdc1b7cbc6e2200695dc2',1,'virtual_keyboard_controller.h']]],
+  ['keyperformancemap_19',['KeyPerformanceMap',['../virtual__keyboard__controller_8h.html#ab7c55b4d788dbe7d5c772fcbdbb9e4b3',1,'virtual_keyboard_controller.h']]],
+  ['keystats_20',['KeyStats',['../struct_key_stats.html',1,'']]]
+];
