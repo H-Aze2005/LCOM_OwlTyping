@@ -42,7 +42,7 @@ const char phrases[][MAX_PHRASE_LENGTH] = {
     "hollow_purple_balloons_in_spring_",
     "scale_of_the_dragon_recoil_twin_meteors",
     "searching_for_someone_to_blame_is_such_",
-    "a_faint_whisper_carries_through_the_trees_",
+    "faint_whisper_carries_through_the_trees_",
     "the_sun_dances_on_the_edge_of_the_world_",
     "the_moon_sings_a_lullaby_to_the_stars_",
 };
