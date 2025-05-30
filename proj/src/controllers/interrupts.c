@@ -42,8 +42,11 @@ void interrupts_handler(fsblkcnt_t msg_int) {
     // Mouse interrupt
     if (msg_int & irq_set_mouse) {
         mouse_int_h(); // Low Level
-        move_cursor(cursor, mouse_packet.delta_x, mouse_packet.delta_y); // High Level
-        mouse_handle_input();
+
+        if (current_mouse_byte == 2) { // Only do something when all 3 packets have been processed
+            move_cursor(cursor, mouse_packet.delta_x, mouse_packet.delta_y); // High Level
+            mouse_handle_input();
+        }
     }
 }
 
