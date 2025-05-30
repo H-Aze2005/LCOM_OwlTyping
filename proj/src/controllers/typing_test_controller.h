@@ -7,6 +7,7 @@
 // Stats variables
 int final_wpm;
 int final_accuracy;
+KeyPerformance perf_map[NUM_KEYS];
 
 void start_typing_test(int time);
 void resume_typing_test();

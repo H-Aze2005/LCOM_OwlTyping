@@ -17,6 +17,7 @@
 // Global varibles
 extern int final_wpm;
 extern int final_accuracy;
+extern KeyPerformance perf_map[NUM_KEYS];
 
 // General function to draw current screen
 void draw_screen();

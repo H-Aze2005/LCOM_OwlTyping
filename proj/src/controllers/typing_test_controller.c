@@ -2,10 +2,12 @@
 #include "texts/phrases.h"
 #include "model/model.h"
 #include "views/countdown_timer_view.h"
+#include "controllers/virtual_keyboard_controller.h"
 #include <string.h>
 #include <stdio.h>
 
-#define MAX_TYPED_CHARS 256
+#define MAX_TYPED_CHARS 1024
+#define NUM_KEYS 31
 
 static char typed_chars[MAX_TYPED_CHARS];
 static int typed_count = 0;
@@ -25,6 +27,15 @@ extern int timer_counter;
 // Stats
 int final_wpm = 0;
 int final_accuracy = 0;
+
+typedef struct {
+    int total_typed;
+    int correct_typed;
+} KeyStats;
+
+static KeyStats key_stats[NUM_KEYS];
+
+KeyPerformance perf_map[NUM_KEYS];
 
 static void shuffle_indices() {
     for (int i = 0; i < TOTAL_PHRASES; ++i) {
@@ -46,6 +57,10 @@ void start_typing_test(int time) {
     char_index = 0;
 
     memset(typed_chars, 0, sizeof(typed_chars));
+    for (int i = 0; i < NUM_KEYS; i++) {
+        key_stats[i].total_typed = 0;
+        key_stats[i].correct_typed = 0;
+    }
 
     shuffle_indices();
 
@@ -88,6 +103,11 @@ void type_char(char c) {
         if (typed_count < MAX_TYPED_CHARS) {
             typed_chars[typed_count++] = c;
 
+            int idx = get_key_index(c);
+            if (idx != -1) {
+                key_stats[idx].total_typed++;
+            }
+
             int current_phrase_len = strlen(phrases[shuffled_indices[typing_phrase_index]]);
 
             if (typed_count >= char_index + current_phrase_len) {
@@ -103,7 +123,6 @@ void type_char(char c) {
 void calculate_stats() {
     int correct_chars = 0;
     int total_chars = typed_count;
-
     int index_in_typed = 0;
 
     for (int i = 0; i <= typing_phrase_index; ++i) {
@@ -113,6 +132,16 @@ void calculate_stats() {
         for (int j = 0; j < phrase_len && index_in_typed < typed_count; ++j, ++index_in_typed) {
             if (typed_chars[index_in_typed] == phrase[j]) {
                 correct_chars++;
+                int idx = get_key_index(typed_chars[index_in_typed]);
+                if (idx != -1) {
+                    key_stats[idx].correct_typed++;
+                }
+            } else {
+                // Increment total of expected char so that accuracy of that letter decreases
+                int idx = get_key_index(typed_chars[index_in_typed]);
+                if (idx != -1) {
+                    key_stats[idx].total_typed++;
+                }
             }
         }
     }
@@ -125,6 +154,25 @@ void calculate_stats() {
     }
 
     final_wpm = (int)((total_chars / 5.0f) / (initial_duration / 60.0f));
+
+    for (int i = 0; i < NUM_KEYS; ++i) {    
+        if (key_stats[i].total_typed == 0) {
+            perf_map[i] = KEY_NO_DATA;
+            continue;
+        }
+    
+        float accuracy = (float) key_stats[i].correct_typed / key_stats[i].total_typed;
+    
+        if (accuracy >= 0.95f) {
+            perf_map[i] = KEY_EXCELLENT;
+        } else if (accuracy >= 0.90f) {
+            perf_map[i] = KEY_GOOD;
+        } else if (accuracy >= 0.80f) {
+            perf_map[i] = KEY_AVERAGE;
+        } else {
+            perf_map[i] = KEY_BAD;
+        }
+    }
 }
 
 void countdown_tick() {

@@ -46,20 +46,6 @@ void draw_stats() {
     load_background_xpm((xpm_map_t) stats_screen_xpm);
     draw_background();
 
-    // Example stats keyboard
-    KeyPerformanceMap perf_map = {
-        KEY_EXCELLENT, KEY_GOOD, KEY_EXCELLENT,
-        KEY_BAD, KEY_GOOD, KEY_AVERAGE,
-        KEY_EXCELLENT, KEY_EXCELLENT, KEY_GOOD,
-        KEY_BAD, KEY_GOOD, KEY_EXCELLENT,
-        KEY_EXCELLENT,  KEY_BAD, KEY_EXCELLENT,
-        KEY_GOOD, KEY_EXCELLENT, KEY_AVERAGE,
-        KEY_GOOD, KEY_EXCELLENT, KEY_GOOD,
-        KEY_EXCELLENT,  KEY_AVERAGE, KEY_GOOD,
-        KEY_GOOD, KEY_BAD, KEY_EXCELLENT,
-        KEY_AVERAGE, KEY_BAD
-    };
-
     draw_stats_keyboard(perf_map);
     draw_stats_result(final_wpm, final_accuracy);
 }

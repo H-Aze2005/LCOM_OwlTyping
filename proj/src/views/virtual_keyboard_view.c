@@ -25,7 +25,8 @@ static xpm_map_t get_colored_key_xpm(KeyPerformance perf) {
         case KEY_GOOD: return (xpm_map_t)light_green_key_xpm;
         case KEY_AVERAGE: return (xpm_map_t)orange_key_xpm;
         case KEY_BAD: return (xpm_map_t)red_key_xpm;
-        default: return (xpm_map_t)dark_green_key_xpm;
+        case KEY_NO_DATA: return (xpm_map_t)transparent_key_xpm;
+        default: return (xpm_map_t)transparent_key_xpm;
     }
 }
 
