@@ -68,7 +68,7 @@ void draw_typed_chars(const char* typed_chars, int typed_count, const int* shuff
             draw_rectangle_background(x-CHAR_WIDTH-1, y, 1, LINE_HEIGHT);
             // draw text cursor
             draw_image((xpm_map_t)text_cursor_xpm, x-1, y);
-            char_global_index++;
+            return;
         }
         
         // draw last char
