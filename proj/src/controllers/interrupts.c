@@ -55,7 +55,7 @@ void keyboard_handle_input() {
 
     switch (current_state) {
         case HOME:
-            if (scancode[0] == BKEY_SPACE) {
+            if (scancode[0] == BKEY_ENTER) {
                 countdown_frame = timer_counter % sys_hz();
                 set_state(TYPING);
                 start_typing_test(get_selected_time(timeSelector));
@@ -86,14 +86,14 @@ void keyboard_handle_input() {
             break;
         }            
         case PAUSE:
-            if (scancode[0] == BKEY_SPACE) {
+            if (scancode[0] == BKEY_ENTER) {
                 countdown_frame += (timer_counter % sys_hz());
                 set_state(TYPING);
                 resume_typing_test();
             }
             break;
         case STATS:
-            if (scancode[0] == BKEY_SPACE) {
+            if (scancode[0] == BKEY_ENTER) {
                 set_state(TYPING);
                 start_typing_test(get_selected_time(timeSelector));
             }
@@ -102,7 +102,6 @@ void keyboard_handle_input() {
         default:
             break;
     }
-    //printf("Key scancode: %x \n", scancode[0] & 0xFF);
 }
 
 void mouse_handle_input() {

@@ -5,6 +5,8 @@
 #define BKEY_ESC 0x81
 #define MKEY_BACKSPACE 0x0E
 #define BKEY_BACKSPACE 0x8E
+#define MKEY_ENTER 0x1C
+#define BKEY_ENTER 0x9C
 
 #define MKEY_Q 0x10
 #define MKEY_W 0x11
