@@ -186,7 +186,6 @@ var NAVTREEINDEX0 =
 "views_8h.html#af5ebac36b34263d32aca41f5f713b43e":[1,0,5,3,11],
 "views_8h_source.html":[1,0,5,3],
 "virtual__keyboard__controller_8h.html":[1,0,0,3],
-"virtual__keyboard__controller_8h.html#a31969b96f919aeccf2f91f409af90f28":[1,0,0,3,5],
 "virtual__keyboard__controller_8h.html#a8edb8d7a13f99fa981e382e405f33f83":[1,0,0,3,2],
 "virtual__keyboard__controller_8h.html#a9d8d9420a59bdc1b7cbc6e2200695dc2":[1,0,0,3,1],
 "virtual__keyboard__controller_8h.html#a9d8d9420a59bdc1b7cbc6e2200695dc2a1b8926b7a0deb15f1aa611206e9a26f3":[1,0,0,3,1,4],
@@ -195,7 +194,6 @@ var NAVTREEINDEX0 =
 "virtual__keyboard__controller_8h.html#a9d8d9420a59bdc1b7cbc6e2200695dc2a73db2f25763f13a03980de9d5732fc6b":[1,0,0,3,1,2],
 "virtual__keyboard__controller_8h.html#a9d8d9420a59bdc1b7cbc6e2200695dc2afa819430dfb27568308031f155d335fe":[1,0,0,3,1,1],
 "virtual__keyboard__controller_8h.html#ab7c55b4d788dbe7d5c772fcbdbb9e4b3":[1,0,0,3,0],
-"virtual__keyboard__controller_8h.html#ab8d08aa050cb8fd06b80f3a532a54f15":[1,0,0,3,4],
 "virtual__keyboard__controller_8h.html#ae992d62b7c783095ceb34e992d19bab5":[1,0,0,3,3],
 "virtual__keyboard__controller_8h_source.html":[1,0,0,3]
 };
