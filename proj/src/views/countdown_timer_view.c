@@ -45,7 +45,3 @@ void draw_countdown_timer(int remaining_time) {
 
     draw_image_to_both((xpm_map_t)count_down_s_xpm, x, 73);
 }
-
-void countdown_init(int duration) {
-    remaining_time = duration;
-}

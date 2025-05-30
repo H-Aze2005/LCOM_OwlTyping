@@ -63,11 +63,12 @@ void draw_typed_chars(const char* typed_chars, int typed_count, const int* shuff
             x += CHAR_WIDTH;
             char_global_index++;
         }
-        if (x != START_X) { // <=> if not at the beginning of the line
+        if (char_global_index == typed_count) { // <=> if not at the beginning of the line
             // draw background rectangle to delete previous text cursor
-            draw_rectangle_background(x-CHAR_WIDTH, y, 1, LINE_HEIGHT);
+            draw_rectangle_background(x-CHAR_WIDTH-1, y, 1, LINE_HEIGHT);
             // draw text cursor
-            draw_image((xpm_map_t)text_cursor_xpm, x, y);
+            draw_image((xpm_map_t)text_cursor_xpm, x-1, y);
+            char_global_index++;
         }
         
         // draw last char
@@ -80,6 +81,7 @@ void draw_typed_chars(const char* typed_chars, int typed_count, const int* shuff
             } else {
                 draw_image_to_both((xpm_map_t)get_error_xpm_from_char(expected), x, y);
             }
+            char_global_index++;
         }
     }
 }
